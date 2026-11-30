@@ -4,6 +4,7 @@ import Layout from '../../../layouts/Layout.astro';
 import ProjectDates from '../../../components/ProjectDates.astro';
 import { localeParams, localePath, ui } from '../../../i18n/ui';
 import { getAllProjects, projectLocale, projectSlug, type Project } from '../../../lib/projects';
+import '../../../styles/projects.css';
 
 export async function getStaticPaths() {
   return (await getAllProjects()).map((project) => ({
@@ -20,7 +21,7 @@ const t = ui[locale];
 const { Content } = await render(project);
 ---
 
-<Layout locale={locale} pagePath={`projects/${projectSlug(project)}/`} title={data.shortTitle} description={data.summary} active="projects">
+<Layout locale={locale} pagePath={`projects/${projectSlug(project)}/`} title={data.shortTitle} description={data.summary}>
   <a class="back-link" href={localePath(locale, 'projects/')}><span aria-hidden="true">← </span>{t.projects}</a>
 
   <article>
@@ -42,8 +43,4 @@ const { Content } = await render(project);
       </div>
     </div>
   </article>
-
-  <footer class="project-footer">
-    <a class="back-link" href={localePath(locale, 'projects/')}><span aria-hidden="true">← </span>{t.allProjects}</a>
-  </footer>
 </Layout>

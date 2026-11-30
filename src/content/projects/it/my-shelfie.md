@@ -9,4 +9,4 @@ color: "slate"
 url: "https://github.com/FilippoRiva/ing-sw-2023-riva-vinci-sulfaro-sonzini"
 ---
 
-Progettata la gestione dello stato e delle disconnessioni dei client applicando design pattern come MVC, Observer, Factory, Command, Singleton e Decorator.
+Progetto di tesi triennale. Progettata la gestione dello stato e delle disconnessioni dei client applicando design pattern come MVC, Observer, Factory, Command, Singleton e Decorator.
