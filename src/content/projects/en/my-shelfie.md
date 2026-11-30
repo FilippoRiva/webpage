@@ -9,4 +9,4 @@ color: "slate"
 url: "https://github.com/FilippoRiva/ing-sw-2023-riva-vinci-sulfaro-sonzini"
 ---
 
-Designed client state management and disconnection handling using MVC, Observer, Factory, Command, Singleton, and Decorator design patterns.
+Developed as my bachelor's thesis. Designed client state management and disconnection handling using MVC, Observer, Factory, Command, Singleton, and Decorator design patterns.

@@ -1,0 +1,137 @@
+/* Home-only artwork and content. Navigation is shared in global.css. */
+.home-page {
+  --background: #1b2022;
+  --text: #f0ebdf;
+  --muted: #b4b7ad;
+  --rule: #515850;
+  --sage: #c3c8a7;
+  --panel-ink: #1b2221;
+  --parallax-distance: 32px;
+  background: var(--background);
+  isolation: isolate;
+}
+
+.home-page .main { max-width: none; padding: 0; }
+.home-frame { width: min(calc(100% - 2 * var(--page-gutter)), var(--page-width)); margin-inline: auto; }
+
+/* The fixed plane stays stable; only the artwork translates for parallax. */
+.home-hero { position: relative; height: clamp(440px, 68svh, 760px); margin-top: var(--header-height); }
+/* lvh stays stable as mobile browser controls collapse; bottom: 0 would resize cover. */
+.hero-scene { position: fixed; z-index: 0; inset: var(--header-height) 0 auto; height: calc(100lvh - var(--header-height)); overflow: hidden; }
+.hero-artwork { display: block; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+.hero-wash {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #f6e0cd26, transparent 55%);
+  pointer-events: none;
+}
+.hero-copy { position: absolute; inset: 0; padding-top: clamp(64px, 10svh, 128px); color: #252b30; }
+.hero-name { margin-bottom: 20px; font-size: clamp(1rem, 1.4vw, 1.25rem); line-height: 1.4; }
+.hero-copy h1 {
+  max-width: 8.5ch;
+  font-size: clamp(3.5rem, 7vw, 7rem);
+  line-height: 0.99;
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+}
+
+/* Fully opaque: the illustration AND fixed headline disappear underneath this sheet. */
+.home-surface { position: relative; z-index: 1; min-height: 100svh; background: var(--background); }
+.home-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.35fr); gap: 48px; padding: 56px 0; scroll-margin-top: var(--header-height); }
+.section-index { margin-bottom: 16px; color: var(--sage); font: 0.75rem/1.5 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.section-heading h2 { font-size: clamp(2rem, 3.1vw, 3rem); line-height: 1.12; letter-spacing: -0.035em; }
+.section-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 12px; color: var(--muted); font: 0.75rem/1.5 var(--mono); text-decoration: none; }
+.section-link:hover { color: var(--text); text-decoration: underline; }
+.about-section { min-height: 390px; }
+.about-copy { min-height: 260px; padding: 4px 0 24px 48px; border-left: 1px solid var(--rule); }
+.about-copy p { max-width: 660px; font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.7; }
+.projects-section { border-top: 1px solid var(--rule); }
+.featured-projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+
+.destination {
+  display: grid;
+  grid-template-rows: 18px 1fr 24px;
+  gap: 16px;
+  min-height: 240px;
+  padding: 24px;
+  text-decoration: none;
+}
+.destination:focus-visible { outline-offset: -7px; }
+.destination-label { font: 0.7rem/1.6 var(--mono); }
+.destination-content { grid-row: 2; align-self: center; }
+.destination-title { font-size: clamp(2.25rem, 3.5vw, 3.25rem); letter-spacing: -0.045em; }
+.destination-description { max-width: 30ch; margin-top: 12px; font-size: 0.95rem; line-height: 1.55; }
+.destination-arrow { grid-row: 3; justify-self: end; align-self: end; font-size: 1.75rem; line-height: 1; }
+.destination:hover .destination-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.thesis-link { background: var(--sage); color: var(--panel-ink); }
+.game-link { background: var(--slate); color: var(--panel-ink); }
+
+.home-footer { display: flex; align-items: center; flex-wrap: wrap; gap: 28px 40px; min-height: 132px; padding: 32px 0; border-top: 1px solid var(--rule); }
+.footer-label { padding-right: 40px; border-right: 1px solid var(--rule); font-size: 0.9rem; }
+.footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 24px 40px; }
+.footer-links a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: 0.9rem; text-decoration: none; }
+.footer-links a:hover { text-decoration: underline; }
+.footer-signature { position: relative; display: flex; align-items: flex-end; margin-left: auto; cursor: help; }
+.footer-signature:focus-visible { outline: 2px solid var(--sage); outline-offset: 6px; border-radius: 6px; }
+.footer-mascot { display: block; width: 80px; height: auto; flex-shrink: 0; pointer-events: none; }
+.footer-greeting {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: calc(100% + 10px);
+  width: max-content;
+  max-width: min(240px, calc(100vw - 48px));
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--text);
+  color: var(--panel-ink);
+  box-shadow: 0 4px 16px #00000026;
+  font: 0.75rem/1.5 var(--mono);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity 160ms ease, transform 160ms ease, visibility 160ms;
+}
+/* The transparent bridge keeps the bubble open when the pointer moves onto it. */
+.footer-greeting::before { content: ''; position: absolute; inset: 100% 0 auto; height: 10px; }
+.footer-greeting::after { content: ''; position: absolute; top: 100%; right: 24px; border: 7px solid transparent; border-top-color: var(--text); }
+.footer-signature:not([data-dismissed]):is(:hover, :focus) .footer-greeting { opacity: 1; visibility: visible; transform: translateY(0); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Extra artwork below the scene prevents gaps at the maximum 32px drift. */
+  .hero-artwork { height: calc(100% + var(--parallax-distance)); transform: translateY(var(--hero-drift, 0px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-greeting { transition: none; }
+}
+
+@media (max-width: 1100px) {
+  .home-section { grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 32px; }
+  .about-copy { padding-left: 32px; }
+  .destination { padding: 22px; }
+  .featured-projects { gap: 16px; }
+}
+
+@media (max-width: 850px) {
+  .home-section { grid-template-columns: 1fr; gap: 32px; padding: 40px 0; }
+  .about-section { min-height: 360px; }
+  .about-copy { border-left: 0; padding: 0; min-height: 180px; }
+  .section-heading h2 { font-size: 2.25rem; }
+  .destination { min-height: 250px; }
+}
+
+@media (max-width: 600px) {
+  .home-hero { height: clamp(460px, 68svh, 660px); }
+  .hero-artwork { object-position: 92% center; }
+  .hero-wash { background: linear-gradient(180deg, #f5dfd440, transparent 55%); }
+  .hero-copy { padding-top: 44px; }
+  .hero-copy h1 { max-width: 9ch; font-size: clamp(3rem, 12vw, 4.5rem); }
+  .featured-projects { grid-template-columns: 1fr; }
+  .destination { min-height: 240px; padding: 24px; }
+  .destination-title { font-size: 3rem; }
+  .home-footer { gap: 20px 16px; padding: 28px 0 36px; }
+  .footer-label { padding-right: 24px; }
+  .footer-links { gap: 24px; }
+  .footer-mascot { width: 64px; }
+}

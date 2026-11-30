@@ -1,41 +1,115 @@
-<!-- Two strokes, drawn in place. The parent supplies the accessible name. -->
-<svg
-  class="phi-logo"
-  xmlns="http://www.w3.org/2000/svg"
-  viewBox="0 0 40 52"
-  width="32"
-  height="42"
-  fill="none"
-  stroke="currentColor"
-  stroke-linecap="round"
-  aria-hidden="true"
-  focusable="false"
->
-  <circle
-    class="ring"
-    cx="20"
-    cy="26"
-    r="14"
-    stroke-width="4.8"
-    pathLength="1"
-    transform="rotate(-90 20 26)"
-  />
-  <path class="stem" d="M20 4V48" stroke-width="3.8" pathLength="1" />
-</svg>
+---
+import { site } from '../data/site';
+interface Props { label: string }
+const { label } = Astro.props;
+---
+
+<!-- Runs before the SVG is painted; blocked storage leaves the finished mark. -->
+<script is:inline>
+  try {
+    const key = 'portfolio:phi-intro-seen';
+    if (!sessionStorage.getItem(key)) {
+      sessionStorage.setItem(key, '1');
+      if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        document.documentElement.dataset.phiIntro = 'play';
+      }
+    }
+  } catch {}
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) document.documentElement.removeAttribute('data-phi-intro');
+  });
+</script>
+
+<div class="identity" data-replay-label={`${site.name} — ${label}`}>
+  <svg
+    class="phi-logo"
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 40 52"
+    width="32"
+    height="42"
+    fill="none"
+    stroke="currentColor"
+    stroke-linecap="round"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <circle class="ring" cx="20" cy="26" r="14" stroke-width="4.8" pathLength="1" transform="rotate(-90 20 26)" />
+    <path class="stem" d="M20 4V48" stroke-width="3.8" pathLength="1" />
+  </svg>
+  <span class="sr-only">{site.name}</span>
+</div>
+
+<script>
+  const trigger = document.querySelector<HTMLElement>('.identity');
+  const logo = trigger?.querySelector<SVGSVGElement>('.phi-logo');
+  if (trigger && logo) {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const reset = () => {
+      delete logo.dataset.replay;
+      trigger.removeAttribute('aria-busy');
+    };
+    trigger.setAttribute('role', 'button');
+    trigger.setAttribute('aria-label', trigger.dataset.replayLabel!);
+    trigger.tabIndex = 0;
+    trigger.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        trigger.click();
+      }
+    });
+    trigger.addEventListener('click', () => {
+      if (motion.matches || logo.dataset.replay) return;
+      // Preserve the current drawing if a click interrupts the automatic intro.
+      logo.querySelectorAll<SVGElement>('.ring, .stem').forEach((stroke) => {
+        const style = getComputedStyle(stroke);
+        stroke.style.setProperty('--from-offset', style.strokeDashoffset);
+        stroke.style.setProperty('--from-opacity', style.opacity);
+      });
+      document.documentElement.removeAttribute('data-phi-intro');
+      trigger.setAttribute('aria-busy', 'true');
+      logo.dataset.replay = 'erase';
+    });
+    logo.addEventListener('animationend', (event) => {
+      if (logo.dataset.replay === 'erase' && event.target === logo.querySelector('.ring')) {
+        logo.dataset.replay = 'draw';
+      } else if (logo.dataset.replay === 'draw' && event.target === logo.querySelector('.stem')) reset();
+    });
+    window.addEventListener('pagehide', reset);
+    motion.addEventListener('change', () => {
+      if (motion.matches) {
+        document.documentElement.removeAttribute('data-phi-intro');
+        reset();
+      }
+    });
+  }
+</script>
 
 <style>
+  .identity { width: 32px; height: 42px; }
+  .identity[role='button'] { cursor: pointer; }
+  .identity:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; border-radius: 3px; }
   .phi-logo { display: block; }
 
-  /* The default is the finished mark, including when motion is reduced. */
+  /* The intro and explicit replay share the same drawing, timing, and motion preference. */
   @media (prefers-reduced-motion: no-preference) {
-    .ring, .stem { stroke-dasharray: 1; }
-    .ring { animation: draw 560ms cubic-bezier(0.4, 0, 0.2, 1) both; }
-    .stem { animation: draw 420ms cubic-bezier(0.4, 0, 0.2, 1) 280ms both; }
+    :global(html[data-phi-intro='play']) :is(.ring, .stem),
+    .phi-logo[data-replay] :is(.ring, .stem) { stroke-dasharray: 1; }
+    :global(html[data-phi-intro='play']) .ring,
+    .phi-logo[data-replay='draw'] .ring { animation: draw 1600ms cubic-bezier(0.4, 0, 0.2, 1) both; }
+    :global(html[data-phi-intro='play']) .stem,
+    .phi-logo[data-replay='draw'] .stem { animation: draw 1200ms cubic-bezier(0.4, 0, 0.2, 1) 800ms both; }
+    .phi-logo[data-replay='erase'] .ring { animation: erase 440ms cubic-bezier(0.4, 0, 0.2, 1) 140ms both; }
+    .phi-logo[data-replay='erase'] .stem { animation: erase 300ms cubic-bezier(0.4, 0, 0.2, 1) both; }
   }
 
   @keyframes draw {
     0% { stroke-dashoffset: 1; opacity: 0; }
     1% { opacity: 1; }
     100% { stroke-dashoffset: 0; opacity: 1; }
+  }
+  @keyframes erase {
+    0% { stroke-dashoffset: var(--from-offset, 0); opacity: var(--from-opacity, 1); }
+    99% { opacity: var(--from-opacity, 1); }
+    100% { stroke-dashoffset: 1; opacity: 0; }
   }
 </style>

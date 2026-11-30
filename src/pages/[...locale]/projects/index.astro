@@ -4,6 +4,7 @@ import ProjectDates from '../../../components/ProjectDates.astro';
 import { site } from '../../../data/site';
 import { locales, localeParams, ui, type Locale } from '../../../i18n/ui';
 import { getProjects, projectPath } from '../../../lib/projects';
+import '../../../styles/projects.css';
 
 export function getStaticPaths() {
   return locales.map((locale) => ({ params: localeParams(locale), props: { locale } }));
@@ -15,7 +16,7 @@ const t = ui[locale];
 const projects = await getProjects(locale);
 ---
 
-<Layout locale={locale} pagePath="projects/" title={t.projects} description={`${t.projectsBy} ${site.name}.`} active="projects">
+<Layout locale={locale} pagePath="projects/" title={t.projects} description={`${t.projectsBy} ${site.name}.`}>
   <h1 class="page-title">{t.projects}</h1>
 
   <ol class="project-list">
