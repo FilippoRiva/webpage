@@ -1,0 +1,45 @@
+---
+import { existsSync, readdirSync } from 'node:fs';
+import { resolve, join } from 'node:path';
+import Layout from '../../layouts/Layout.astro';
+import { site } from '../../data/site';
+import { defaultLocale, locales, localeParams, localePath, ui, type Locale } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: localeParams(locale), props: { locale } }));
+}
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = ui[locale];
+const directory = resolve('public/slides');
+const presentations = (existsSync(directory) ? readdirSync(directory, { withFileTypes: true }) : [])
+  .filter((entry) => entry.isDirectory() && existsSync(join(directory, entry.name, 'index.html')))
+  .map((entry) => entry.name)
+  .sort((a, b) => a.localeCompare(b, locale));
+---
+
+<Layout locale={locale} pagePath="slides/" title={t.presentations} description={`${t.presentations} — ${site.name}`}>
+  <h1>{t.presentations}</h1>
+  {presentations.length ? (
+    <ul>
+      {presentations.map((name) => (
+        <li>
+          <a href={localePath(defaultLocale, `slides/${encodeURIComponent(name)}/index.html`)}>
+            <span>{name.replace(/[-_]+/g, ' ').toLocaleUpperCase(locale)}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  ) : <p>{t.noPresentations}</p>}
+</Layout>
+
+<style>
+  h1 { margin: 48px 0 32px; font-size: clamp(2rem, 5vw, 4rem); letter-spacing: -0.04em; }
+  ul { max-width: 760px; padding: 0; margin: 0; list-style: none; }
+  li { border-bottom: 1px solid var(--rule); }
+  a { display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 64px; padding: 16px 0; font-size: 1.15rem; text-decoration: none; }
+  a:hover span:first-child { text-decoration: underline; }
+  p { color: var(--muted); }
+</style>

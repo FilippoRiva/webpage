@@ -1,0 +1,287 @@
+// Slide layout: .slide-title, .content, .footer, .logo. Optional cards: .boxes, .box.
+@use 'template/settings' with (
+	$background-color: #fff,
+	$main-color: #102c53,
+	$main-font: "'Manrope', Arial, sans-serif",
+	$main-font-size: 38px,
+	$heading-color: #102c53,
+	$heading-font: "'Manrope', Arial, sans-serif",
+	$heading-font-weight: 700,
+	$heading-line-height: 1.08,
+	$heading-letter-spacing: -0.02em,
+	$heading-text-transform: none,
+	$heading1-size: 2.55em,
+	$heading2-size: 1.7em,
+	$heading3-size: 1.25em,
+	$heading4-size: 1em,
+	$link-color: #102c53,
+	$link-color-hover: #102c53,
+	$selection-color: #fff,
+	$selection-background-color: #4dc9ff
+);
+@use 'template/theme';
+@use 'polimi/cover';
+@use 'polimi/diagram';
+@use 'polimi/workflow';
+@use 'polimi/experiments';
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+.reveal { --slide-gutter: 35px; }
+
+// Fixed canvas for both normal and scroll views. Reveal handles screen scaling.
+.reveal .slides section:not(.stack),
+.reveal .scroll-page section:not(.stack) {
+	height: 720px !important;
+	padding: 0;
+	text-align: left;
+}
+
+.reveal .slide-title {
+	position: absolute;
+	top: var(--slide-gutter);
+	left: var(--slide-gutter);
+	right: calc(var(--slide-gutter) + 64px);
+	margin: 0;
+	font-size: 46px;
+	font-weight: 500;
+	line-height: 1.3;
+	letter-spacing: -0.02em;
+}
+
+.reveal .dimmed {
+	color: rgba(16, 44, 83, 0.2);
+}
+
+.reveal .content {
+	position: absolute;
+	inset: calc(var(--slide-gutter) + 80px) var(--slide-gutter) calc(var(--slide-gutter) + 49px);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	font-size: 30px;
+	line-height: 1.45;
+
+	p { margin: 0 0 40px; line-height: inherit; }
+	h3 { margin: 0 0 18px; font-size: 32px; }
+	li { margin-bottom: 14px; }
+	> :last-child { margin-bottom: 0; }
+}
+
+// Any number of equal-width columns. Content keeps its own typography.
+.reveal .columns {
+	display: flex;
+	gap: 40px;
+	width: 100%;
+
+	> * { flex: 1; min-width: 0; }
+}
+
+// Section divider: one large heading centered on the full slide.
+.reveal .section-cover .content {
+	inset: 0 var(--slide-gutter);
+	text-align: center;
+}
+
+.reveal .section-cover h2 {
+	margin: 0;
+	font-size: 88px;
+	font-weight: 700;
+	line-height: 1.1;
+	letter-spacing: -0.03em;
+}
+
+// Quiet contribution marker shared by all three section dividers.
+.reveal .section-index {
+	position: absolute;
+	top: var(--slide-gutter);
+	left: var(--slide-gutter);
+	margin: 0;
+	font-size: 20px;
+	font-weight: 500;
+	line-height: 1.3;
+	letter-spacing: 0.06em;
+	color: #526a87;
+}
+
+.reveal .section-cover .section-subtitle {
+	margin: 24px 0 0;
+	font-size: 28px;
+	font-weight: 400;
+	line-height: 1.3;
+	color: #526a87;
+}
+
+// --columns is the maximum per row. Every row centers its actual cards.
+.reveal .boxes {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 20px;
+	width: 100%;
+	flex-shrink: 0;
+}
+
+// Full-width shared connector; the next card starts a centered lower row.
+.reveal .box-bracket {
+	flex: 0 0 100%;
+	width: 100%;
+	height: 64px;
+	margin: 0;
+	overflow: visible;
+}
+
+.reveal .box {
+	flex: 0 0 calc((100% - (var(--columns, 3) - 1) * 20px) / var(--columns, 3));
+	box-sizing: border-box;
+	min-width: 0;
+	padding: 18px;
+	border: 1px solid rgba(16, 44, 83, 0.16);
+	border-radius: 12px;
+	background: var(--box-bg, #f1f5fa);
+	color: var(--r-main-color);
+	font-size: 22px;
+	line-height: 1.35;
+	overflow-wrap: anywhere;
+
+	> header, h3 { margin: 0 0 8px; font-size: 24px; font-weight: 700; line-height: 1.2; }
+	p { margin: 0 0 12px; }
+	li { margin-bottom: 8px; }
+	> :last-child { margin-bottom: 0; }
+}
+
+// Center the visible cards; reserve two 20px gaps and a 40px arrow per connection.
+// --columns keeps card widths identical while a connected sequence builds.
+.reveal .boxes--connected {
+	--columns: 2;
+
+	> .box { flex-basis: calc((100% - (var(--columns) - 1) * 80px) / var(--columns)); }
+	> .box-connector {
+		flex: 0 0 40px;
+		align-self: center;
+		text-align: center;
+		font-size: 36px;
+		color: #8195ad;
+	}
+}
+
+.reveal .box-index {
+	margin-right: 12px;
+	font-size: 18px;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+	color: #526a87;
+}
+
+// Ordinary cards move as units. Opt in to independent frame/text motion only
+// when a card's internal layout changes between Auto-Animate states.
+.reveal .box:not(.box--independent) [data-auto-animate-target] { transform: none !important; }
+
+.reveal .box.box--independent {
+	position: relative;
+	isolation: isolate;
+	border-color: transparent;
+	background: none;
+
+	> .box-surface {
+		position: absolute;
+		inset: -1px;
+		z-index: -1;
+		border: 1px solid #c2cedc;
+		border-radius: inherit;
+		background: var(--box-bg, #f1f5fa);
+		pointer-events: none;
+	}
+}
+
+// For a card, dim the background and border as well as the text.
+.reveal .box.dimmed { opacity: 0.2; }
+
+.reveal .footer {
+	position: absolute;
+	left: var(--slide-gutter);
+	bottom: var(--slide-gutter);
+	margin: 0;
+	font-size: 18px;
+	font-weight: 800;
+	line-height: 1;
+	letter-spacing: -0.045em;
+}
+
+// Optional contribution marker. Absolute positioning keeps ARCO's own bounds
+// identical across slides, so the existing Auto-Animate footer stays stationary.
+.reveal [data-contribution='1'] { --contribution-label: '01 / 03'; }
+.reveal [data-contribution='2'] { --contribution-label: '02 / 03'; }
+.reveal [data-contribution='3'] { --contribution-label: '03 / 03'; }
+.reveal [data-contribution] .footer::after {
+	content: var(--contribution-label);
+	position: absolute;
+	left: calc(100% + 20px);
+	bottom: 0;
+	color: #526a87;
+	font-size: 16px;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+	line-height: 18px;
+	letter-spacing: 0.02em;
+	white-space: nowrap;
+}
+
+.reveal .logo {
+	position: absolute;
+	right: var(--slide-gutter);
+	bottom: var(--slide-gutter);
+	width: 120px;
+	height: auto;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+}
+
+// Reveal's native counter sits outside .slides: align it to the scaled header.
+// Numbering comes from each section's optional data-slide-number attribute.
+.reveal .slide-number {
+	right: calc((100% - var(--slide-width) * var(--slide-scale)) / 2 + var(--slide-gutter) * var(--slide-scale));
+	top: calc((100% - var(--slide-height) * var(--slide-scale)) / 2 + (var(--slide-gutter) + 18px) * var(--slide-scale));
+	bottom: auto;
+	padding: 0;
+	background: none;
+	color: #102c53;
+	font-family: var(--r-main-font);
+	font-size: calc(24px * var(--slide-scale));
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	line-height: 1;
+}
+
+.reveal .slide-number:has(.slide-number-a:empty) { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+	.reveal [data-id],
+	.reveal .fragment { transition: none !important; }
+}
+
+.reveal .rl-policy-pictograms {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	text-align: center;
+}
+
+.reveal .rl-policy-point {
+	padding: 0 16px 10px;
+
+	& + & { border-inline-start: 1px solid #c9d7e7; }
+
+	h3 { margin: 0 0 10px; font-size: 30px; }
+	p { margin: 0; color: #415c7c; font-size: 24px; }
+}
+
+.reveal img.rl-policy-icon {
+	display: block;
+	box-sizing: border-box;
+	width: 160px;
+	height: 160px;
+	padding: 39px;
+	margin: 0 auto 34px;
+	border-radius: 50%;
+	background: #eff4fa;
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 52" role="img" aria-label="Three connected agents">
+  <defs>
+    <!-- Small-scale silhouette based on the deck's colored agent icons. -->
+    <g id="workflow-robot">
+      <g fill="currentColor" stroke="#102c53" stroke-width="1.25" stroke-linejoin="round">
+        <path d="M16 6v5" fill="none"/>
+        <circle cx="16" cy="4.25" r="1.75"/>
+        <rect x="8" y="24" width="16" height="5" rx="1.75"/>
+        <rect x="3.5" y="10" width="25" height="16" rx="8"/>
+      </g>
+      <rect x="8" y="14" width="16" height="8" rx="4" fill="#102c53"/>
+      <g fill="#fff">
+        <circle cx="12.25" cy="18" r="1.5"/>
+        <circle cx="19.75" cy="18" r="1.5"/>
+      </g>
+    </g>
+  </defs>
+  <path d="M20 17 48 36 76 17" fill="none" stroke="#526a87" stroke-width="2.25" stroke-linecap="round"/>
+  <use href="#workflow-robot" x="4" y="0" color="#7faee9"/>
+  <use href="#workflow-robot" x="32" y="21" color="#a5ce86"/>
+  <use href="#workflow-robot" x="60" y="0" color="#f3cf75"/>
+</svg>

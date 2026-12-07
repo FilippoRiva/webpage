@@ -11,6 +11,8 @@ export const languageNames: Record<Locale, string> = {
 const english = {
   home: 'Home',
   projects: 'Projects',
+  presentations: 'Presentations',
+  noPresentations: 'No presentations yet.',
   about: 'About',
   aboutMe: 'About me',
   aboutDescription: 'I study computer science and build software.',
@@ -39,6 +41,8 @@ export const ui: Record<Locale, Messages> = {
   it: {
     home: 'Home',
     projects: 'Progetti',
+    presentations: 'Presentazioni',
+    noPresentations: 'Nessuna presentazione disponibile.',
     about: 'Profilo',
     aboutMe: 'Chi sono',
     aboutDescription: 'Studio informatica e sviluppo software.',

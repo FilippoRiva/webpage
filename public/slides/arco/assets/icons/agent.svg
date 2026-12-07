@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Robot agent">
+  <g fill="#102C53">
+    <rect x="2" y="12" width="28" height="16" rx="8"/>
+    <path d="M15 6h2v7h-2z"/>
+  </g>
+  <circle cx="16" cy="5.5" r="2.45" fill="#16AFE9"/>
+  <g fill="#C5D4E4">
+    <circle cx="10.5" cy="19.75" r="2.2"/>
+    <circle cx="21.5" cy="19.75" r="2.2"/>
+  </g>
+</svg>
