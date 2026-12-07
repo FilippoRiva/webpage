@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1136" height="450" viewBox="0 0 1136 450"
+     class="workflow-illustration" role="img" aria-labelledby="workflow-title workflow-description"
+     style="font-family: var(--r-main-font, Manrope, Arial, sans-serif)">
+  <title id="workflow-title">Illustrative agentic workflow</title>
+  <desc id="workflow-description">The database feeds the Retriever. The Analyzer produces text analysis
+    and the Visualizer produces plots. All three agents exchange information bidirectionally.</desc>
+
+  <defs>
+    <marker id="workflow-arrow" viewBox="0 0 12 12" refX="8" refY="6"
+            markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M1 1 11 6 1 11Z" fill="#102c53"/>
+    </marker>
+  </defs>
+
+  <!-- Links and endpoints share the same column centers: 216, 568, 920. -->
+  <g fill="none" stroke="#102c53" stroke-width="2.5" stroke-linecap="round">
+    <g id="workflow-peer-links"
+       marker-start="url(#workflow-arrow)" marker-end="url(#workflow-arrow)">
+      <path id="workflow-retriever-analyzer" data-transfer-step="2" class="fragment" data-fragment-index="2" d="M277 151H507"/>
+      <path id="workflow-analyzer-visualizer" data-transfer-step="3" class="fragment" data-fragment-index="3" d="M629 151H859"/>
+      <path id="workflow-retriever-visualizer" class="fragment" data-fragment-index="4" d="M228 88L242 73C312 -2 824 -2 894 73L908 88"/>
+    </g>
+    <g id="workflow-data-links"
+       marker-end="url(#workflow-arrow)">
+      <path id="workflow-database-retriever" class="fragment" data-fragment-index="1" data-transfer-step="1" d="M216 319V249"/>
+      <path id="workflow-analyzer-text" data-transfer-step="2" data-transfer-delay="850" class="fragment" data-fragment-index="2" d="M568 249V319"/>
+      <path id="workflow-visualizer-plots" data-transfer-step="3" data-transfer-delay="850" class="fragment" data-fragment-index="3" d="M920 249V319"/>
+    </g>
+  </g>
+
+  <g id="workflow-agents" text-anchor="middle" fill="#102c53" font-size="29" font-weight="700">
+    <g id="workflow-retriever" class="fragment" data-fragment-index="1" transform="translate(216 99)">
+      <circle cy="52" r="48" fill="#e3effd"/>
+      <image href="../icons/agent-blue.svg" x="-34" y="18" width="68" height="68"/>
+      <text y="137">Retriever</text>
+    </g>
+    <g id="workflow-analyzer" class="fragment" data-fragment-index="2" transform="translate(568 99)">
+      <circle cy="52" r="48" fill="#e8f4df"/>
+      <image href="../icons/agent-green.svg" x="-34" y="18" width="68" height="68"/>
+      <text y="137">Analyzer</text>
+    </g>
+    <g id="workflow-visualizer" class="fragment" data-fragment-index="3" transform="translate(920 99)">
+      <circle cy="52" r="48" fill="#fff2d6"/>
+      <image href="../icons/agent-gold.svg" x="-34" y="18" width="68" height="68"/>
+      <text y="137">Visualizer</text>
+    </g>
+  </g>
+
+  <g id="workflow-data"
+     text-anchor="middle" fill="#102c53" font-size="24" font-weight="500">
+    <g id="workflow-database" class="fragment" data-fragment-index="1" transform="translate(216 331)">
+      <image href="../icons/database.svg" x="-27" width="54" height="54"/>
+      <text y="87">Database</text>
+    </g>
+    <g id="workflow-text-analysis" class="fragment" data-fragment-index="2" transform="translate(568 331)">
+      <image href="../icons/document.svg" x="-27" width="54" height="54"/>
+      <text y="87">Text analysis</text>
+    </g>
+    <g id="workflow-plots" class="fragment" data-fragment-index="3" transform="translate(920 331)">
+      <image href="../icons/plot.svg" x="-27" width="54" height="54"/>
+      <text y="87">Plots</text>
+    </g>
+  </g>
+</svg>

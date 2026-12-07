@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Configuration">
+  <rect x="2.75" y="2.75" width="26.5" height="26.5" rx="6" fill="#e1f3fc" stroke="#102c53" stroke-width="1.5"/>
+  <g stroke="#102c53" stroke-width="1.5" stroke-linecap="round">
+    <path d="M9 8v16M16 8v16M23 8v16"/>
+    <g fill="#7faee9">
+      <circle cx="9" cy="12" r="2.35"/>
+      <circle cx="16" cy="20" r="2.35"/>
+      <circle cx="23" cy="14" r="2.35"/>
+    </g>
+  </g>
+</svg>

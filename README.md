@@ -47,6 +47,12 @@ Projects sort newest first by start date. Missing translations or invalid metada
 
 For Markdown images, use `public/images/` with descriptive alt text. If hosting below a subpath, prefix manually authored image/link URLs with that subpath.
 
+### Thesis presentation
+
+`/slides/` (or `/it/slides/`) lists every folder in `public/slides/` containing an `index.html`, using the folder name as its label. Add a folder and rebuild to update the list.
+
+`public/slides/arco/index.html` is served at `/slides/arco/index.html`, linked from both ARCO project pages. Use the explicit `index.html` URL so it works in Astro’s dev server as well as production. Update it with the deck’s `index.html`, compiled `dist/`, `assets/`, and `LICENSE`; keep their relative paths. Speaker notes are intentionally included. Do not copy the development checkout or `node_modules/`. The thesis presentation source remains separate from this website.
+
 ## Private remote development
 
 Copy `.env.example` to ignored `.env` and set `LOCAL_DEV_HOSTNAME` to your private hostname, without a protocol or port. Restart the server after changes. This allowlist is not authentication; use trusted-network/Tailscale access controls.

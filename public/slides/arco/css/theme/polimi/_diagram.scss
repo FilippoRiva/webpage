@@ -1,0 +1,294 @@
+// Diagram positions are slide pixels; Reveal scales the complete canvas.
+.reveal {
+	.diagram-layout {
+		display: grid;
+		grid-template-columns: 1fr 680px;
+		grid-template-areas: 'caption diagram';
+		align-items: center;
+		gap: 72px;
+		width: 100%;
+		height: 440px;
+	}
+	.diagram {
+		grid-area: diagram;
+		position: relative;
+		width: 680px;
+		height: 440px;
+		font-size: 20px;
+		line-height: 1.3;
+	}
+	.diagram-group {
+		position: absolute;
+		left: var(--x, 0px);
+		top: var(--y, 0px);
+		width: var(--w, 680px);
+		height: var(--h, 174px);
+	}
+
+	// Empty frames animate separately so their text never scales twice.
+	.diagram-frame {
+		position: absolute;
+		inset: 0;
+		box-sizing: border-box;
+		border: 1px solid #8195ad;
+		border-radius: 10px;
+		background: #fff;
+	}
+	.diagram-frame--tools { border-color: #8db6cb; background: #e6f6ff; }
+	.diagram .diagram-heading, .diagram .diagram-node h4 {
+		margin: 0;
+		font-size: 24px;
+		font-weight: 700;
+		line-height: 1.2;
+		letter-spacing: 0;
+	}
+	.diagram .diagram-heading { position: absolute; left: 18px; right: 18px; top: 16px; }
+	.diagram-body { position: absolute; left: 18px; right: 18px; top: 58px; bottom: 16px; }
+	.diagram-node {
+		box-sizing: border-box;
+		padding: 10px;
+		border: 1px solid #9aadc2;
+		border-radius: 8px;
+		background: #eef4f9;
+		text-align: center;
+	}
+	.content.architecture-overview {
+		display: grid;
+		grid-template-rows: auto auto;
+		align-content: center;
+		gap: 36px;
+	}
+
+	.architecture-abstractions > p {
+		margin: 0 0 24px;
+		font-size: 25px;
+		color: #526a87;
+	}
+
+	.architecture-icon-row {
+		display: grid;
+		grid-template-columns: 152px minmax(0, 1fr) 152px minmax(0, 1fr) 152px;
+		align-items: center;
+		gap: 16px;
+	}
+
+	.architecture-icon {
+		display: grid;
+		justify-items: center;
+		gap: 8px;
+		font-size: 26px;
+		font-weight: 700;
+
+		img {
+			display: block;
+			width: 88px;
+			height: 52px;
+			object-fit: contain;
+			margin: 0;
+		}
+
+		span {
+			padding: 0 8px 6px;
+			border-bottom: 2px solid #c7deef;
+		}
+	}
+
+	.architecture-relation {
+		display: grid;
+		gap: 7px;
+		font-size: 18px;
+		color: #526a87;
+		text-align: center;
+	}
+
+	.architecture-arrow {
+		position: relative;
+		height: 2px;
+		background: #8195ad;
+
+		&::after {
+			content: '';
+			position: absolute;
+			right: 0;
+			top: 50%;
+			width: 9px;
+			height: 12px;
+			background: #526a87;
+			clip-path: polygon(0 0, 100% 50%, 0 100%);
+			transform: translateY(-50%);
+		}
+	}
+
+	.architecture-arrow--left { transform: scaleX(-1); }
+
+	.architecture-foundation {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+		gap: 30px;
+		padding: 24px 28px;
+		border-radius: 16px;
+		background: #e0f2fc;
+
+		h3 { margin: 0 0 12px; font-size: 26px; }
+		p { margin: 0; font-size: 22px; color: #526a87; }
+	}
+
+	.architecture-features {
+		padding-left: 26px;
+		border-left: 1px solid #a6c8df;
+
+		ul {
+			display: grid;
+			grid-template-columns: auto auto;
+			gap: 8px 24px;
+			margin: 0;
+			padding-left: 22px;
+			font-size: 19px;
+		}
+	}
+
+	.diagram .diagram-summary { margin: 0; font-size: 24px; line-height: 1.3; }
+	.diagram .diagram-detail { margin: 8px 0 0; font-size: 18px; line-height: 1.3; color: #526a87; }
+	.diagram-group--tools {
+		text-align: left;
+
+		.diagram-heading { font-size: 27px; }
+		.diagram-body { top: 54px; }
+	}
+	.diagram .diagram-commands {
+		box-sizing: border-box;
+		padding: 12px 14px;
+		border-radius: 6px;
+		background: #102c53;
+		color: #fff;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		justify-content: start;
+		align-content: start;
+		gap: 6px;
+		text-align: left;
+
+		code, samp { font-family: 'Liberation Mono', Consolas, monospace; line-height: 1.3; }
+		code { font-size: 20px; white-space: nowrap; color: inherit; background: none; }
+		code::before { content: '> '; color: #4dc9ff; }
+		samp { font-size: 17px; color: #c5d4e4; }
+	}
+	.diagram-group--service {
+		color: #fff;
+		text-align: left;
+
+		.diagram-frame { background: #102c53; border-color: #102c53; }
+		.diagram-heading { color: inherit; }
+		.diagram-body { bottom: 10px; }
+		.diagram-summary { font-size: 18px; }
+		.diagram-summary + .diagram-summary { margin-top: 8px; }
+	}
+	.diagram-connector {
+		position: absolute;
+		left: var(--x);
+		top: var(--y);
+		width: var(--w);
+		height: var(--h);
+		margin: 0;
+		overflow: visible;
+		fill: none;
+		stroke: #8195ad;
+		stroke-width: 1.8;
+	}
+	.diagram .diagram-label {
+		position: absolute;
+		left: var(--x);
+		top: var(--y);
+		width: var(--w);
+		margin: 0;
+		font-size: 14px;
+		font-weight: 700;
+		line-height: 1.3;
+		text-align: center;
+	}
+	.diagram-layout .diagram-caption {
+		grid-area: caption;
+		margin: 0;
+		font-size: 34px;
+		font-weight: 400;
+		line-height: 1.34;
+	}
+	.diagram-layout .diagram-caption p { margin: 0 0 24px; font-size: inherit; line-height: inherit; }
+
+	.process {
+		display: grid;
+		grid-template-columns: 1fr 28px 1fr 28px 1fr;
+		gap: 12px;
+		align-items: stretch;
+		width: 100%;
+	}
+	.process-stage {
+		box-sizing: border-box;
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		padding: 20px 18px;
+		border: 1px solid #9aadc2;
+		border-radius: 10px;
+		background: #eef4f9;
+
+		code { margin-top: auto; padding-top: 8px; font-family: 'Liberation Mono', Consolas, monospace; font-size: 18px; line-height: 1.3; }
+	}
+	.process .process-stage h3 { margin: 0; font-size: 26px; line-height: 1.2; }
+	.process .process-stage p { margin: 0; font-size: 22px; line-height: 1.35; }
+	.process-arrow { align-self: center; font-size: 32px; color: #8195ad; }
+
+	// Only new captions fade upward; matched captions stay stationary.
+	[data-auto-animate='pending'] .diagram-caption[data-auto-animate-target^='unmatched'] { transform: translateY(10px); }
+	[data-auto-animate='running'] .diagram-caption[data-auto-animate-target^='unmatched'] {
+		transform: none;
+		transition: opacity 0.4s ease, transform 0.4s ease;
+	}
+}
+
+.reveal .runtime-diagram {
+	display: block;
+	width: 100%;
+	max-height: 100%;
+	fill: #102c53;
+	font-size: 19px;
+
+	.runtime-heading { font-size: 27px; font-weight: 750; }
+	.runtime-muted, .runtime-route-label { fill: #526a87; font-size: 17px; }
+	.runtime-route-label { text-anchor: middle; font-weight: 650; }
+	.runtime-boundary { fill: #fbfdff; stroke: #aac3d8; stroke-width: 1.5; }
+	.runtime-active-ring { fill: #e0f2fc; stroke: #86b6d6; stroke-width: 2; }
+	.runtime-agent { fill: #526a87; font-size: 20px; font-weight: 550; }
+	.runtime-agent-track--sliding { transition: transform 950ms ease-in-out; }
+	.runtime-fixed-links, .runtime-routes {
+		fill: none;
+		stroke: #8195ad;
+		stroke-width: 2;
+		marker-end: url(#runtime-arrowhead);
+	}
+	.runtime-next-link { opacity: 0; }
+	.runtime-agent-track--sliding .runtime-next-link { transition: opacity 230ms 535ms ease; }
+	.runtime-routes path { opacity: 0.2; }
+	.runtime-observation-source { font-weight: 750; }
+	.runtime-packet { opacity: 0; pointer-events: none; }
+	.runtime-packet rect, .runtime-resolver rect { fill: #edf4fa; stroke: #aac3d8; stroke-width: 1.5; }
+	.runtime-config-packet rect, .runtime-resolver rect { fill: #e0f2fc; stroke: #86b6d6; }
+	.runtime-packet-label { font-size: 16px; font-weight: 700; }
+	.runtime-resolver, .runtime-applied { visibility: hidden; }
+
+	&[data-agent='analyzer'] .runtime-agent-track { transform: translateX(-216px); }
+	&[data-agent='analyzer'] .runtime-next-link { opacity: 1; }
+	&[data-agent='retriever'] .runtime-retriever,
+	&[data-agent='analyzer'] .runtime-analyzer { fill: #102c53; font-weight: 750; }
+
+	&[data-phase='observation'] [data-route='request'],
+	&[data-phase='request'] [data-route='request'],
+	&[data-phase='waiting'] [data-route='request'],
+	&[data-phase='response'] [data-route='response'],
+	&[data-phase='resolved'] [data-route='apply'],
+	&[data-phase='applying'] [data-route='apply'],
+	&[data-phase='applied'] [data-route='apply'] { opacity: 1; }
+
+	&[data-phase='resolved'] .runtime-resolver,
+	&[data-phase='applied'] .runtime-applied { visibility: visible; }
+}

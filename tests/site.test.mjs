@@ -6,7 +6,7 @@ const dist = new URL('../dist/', import.meta.url);
 const origin = 'https://portfolio.test';
 const base = (process.env.SITE_BASE ?? '').replace(/\/$/, '');
 const projects = (locale) => readdirSync(new URL(`../src/content/projects/${locale}/`, import.meta.url)).sort();
-const routes = ['', 'projects/', ...projects('en').map((file) => `projects/${file.replace(/\.md$/, '')}/`)];
+const routes = ['', 'slides/', 'projects/', ...projects('en').map((file) => `projects/${file.replace(/\.md$/, '')}/`)];
 
 test('both languages have the same project files', () => {
   assert.deepEqual(projects('en'), projects('it'));
@@ -35,7 +35,7 @@ for (const locale of ['en', 'it']) {
         ...[...html.matchAll(/<link\b(?=[^>]*rel="stylesheet")[^>]*href="([^"]+)"/g)]
           .map(([, href]) => readFileSync(new URL(href.slice(base.length + 1), dist), 'utf8')),
       ].join('');
-      assert.equal(css.includes('.project-preview'), route !== '', 'Only project pages load project CSS');
+      assert.equal(css.includes('.project-preview'), route.startsWith('projects/'), 'Only project pages load project CSS');
       if (route === '') {
         assert.match(html, /class="destination thesis-link"/);
         assert.ok(html.includes(`class="destination game-link" href="${base}/${locale === 'en' ? '' : 'it/'}projects/my-shelfie/"`));
@@ -45,10 +45,11 @@ for (const locale of ['en', 'it']) {
         assert.match(html, /sizes="max\(100vw, \d+lvh\)"/);
         assert.ok(css.includes('100lvh'), 'Fixed scene is independent of mobile browser controls');
         assert.ok(!html.includes('archive-link'));
-      } else if (route !== 'projects/') {
+      } else if (route.startsWith('projects/') && route !== 'projects/') {
         assert.equal([...html.matchAll(/class="back-link"/g)].length, 1, 'Only one back-link, at the top');
         assert.ok(!html.includes('project-footer'));
       }
+      if (route === 'slides/') assert.ok(html.includes(`href="${base}/slides/arco/index.html"`), 'Presentation index links to the actual HTML file');
       if (route === 'projects/') {
         const starts = [...html.matchAll(/<time datetime="([^"]+)"/g)].filter((_, i) => i % 2 === 0).map(([, date]) => date);
         assert.equal(starts.length, projects(locale).length);

@@ -8,4 +8,6 @@ keywords: ["Python", "LangChain", "LangGraph", "RayLib", "HTTP APIs"]
 color: "sage"
 ---
 
+[View presentation ↗](/slides/arco/index.html)
+
 Implemented a modular framework with CLI tools for development and benchmarking, a web dashboard for analyzing results, and integration with an external reinforcement learning service to select agent configurations at runtime within budget constraints.

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Green robot agent">
+  <g stroke="#102c53" stroke-width="1.25" stroke-linejoin="round">
+    <path d="M16 6v6" fill="none"/>
+    <circle cx="16" cy="4.25" r="1.75" fill="#a5ce86"/>
+    <rect x="9" y="24" width="14" height="5" rx="2.5" fill="#a5ce86"/>
+    <path d="M4.5 19a11.5 9 0 0 1 23 0v1a6 6 0 0 1-6 6h-11a6 6 0 0 1-6-6Z" fill="#a5ce86"/>
+  </g>
+  <rect x="8" y="15" width="16" height="8" rx="4" fill="#102c53"/>
+  <g fill="#eaf7df">
+    <circle cx="12.25" cy="19" r="1.5"/>
+    <circle cx="19.75" cy="19" r="1.5"/>
+  </g>
+</svg>

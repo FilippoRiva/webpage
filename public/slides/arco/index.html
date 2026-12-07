@@ -1,0 +1,1730 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>ARCO — Filippo Riva · Thesis Defense</title>
+		<link rel="stylesheet" href="dist/reset.css" />
+		<link rel="stylesheet" href="dist/reveal.css" />
+		<link rel="stylesheet" href="dist/theme/polimi.css" />
+	</head>
+	<body>
+		<div class="reveal">
+			<div class="slides">
+				<!-- First Slide -->
+				<section class="slide cover" data-auto-animate aria-labelledby="thesis-title">
+					<img
+						class="logo"
+						src="assets/polimi/polimi-horizontal-blue.svg"
+						alt="Politecnico di Milano"
+					/>
+					<h1 id="thesis-title" aria-describedby="thesis-subtitle">ARCO</h1>
+					<div id="thesis-subtitle" class="subtitle">
+						<span class="topic" data-id="title-a">A</span>
+						<h2 class="topic" data-id="framework">Framework</h2>
+						<span class="topic" data-id="title-for">for</span>
+						<span class="topic" data-id="profiling">Profiling and Runtime</span><br />
+						<span class="topic" data-id="optimization">Optimization</span>
+						<span class="topic" data-id="title-of">of</span>
+						<span class="topic" data-id="agentic-workflows">Agentic Workflows</span>
+					</div>
+					<div class="credits">
+						<dl class="candidate">
+							<dt>Candidate</dt>
+							<dd>Filippo Riva</dd>
+						</dl>
+						<dl>
+							<dt>Advisor</dt>
+							<dd>Prof. Danilo Ardagna</dd>
+							<dt>Co-Advisors</dt>
+							<dd>Dr. Hamta Sedghani<br />Dr. Abednego Wamuhindo Kambale</dd>
+						</dl>
+					</div>
+					<footer>
+						School of Industrial and Information Engineering<br />
+						MSc in Computer Science and Engineering
+					</footer>
+					<aside class="notes">
+						<p>Good morning, everyone.</p>
+						<p>
+							Today I’ll present ARCO, a research framework for profiling agentic workflows and
+							optimizing their configurations at runtime.
+						</p>
+					</aside>
+				</section>
+
+				<!-- Illustrative, non-linear workflow: not the experimental sales architecture. -->
+				<section data-auto-animate data-slide-number="1" aria-labelledby="context-workflow-title">
+					<h2 class="slide-title" id="context-workflow-title">
+						Context: Agents and Agentic Workflows
+					</h2>
+					<div class="content workflow-layout">
+						<div class="workflow-definition fragment fade-out" data-fragment-index="0">
+							<p>
+								<strong>Agent</strong
+								><span class="workflow-definition-arrow" aria-hidden="true"></span
+								><span>LLM-powered autonomous system</span>
+							</p>
+							<p>
+								<strong>Agentic Workflow</strong
+								><span class="workflow-definition-arrow" aria-hidden="true"></span
+								><span>Multiple Coordinated Agents</span>
+							</p>
+						</div>
+						<p class="workflow-examples fragment" data-fragment-index="0">
+							Applications: Software engineering · Language translation · Customer support ·
+							Research assistants
+						</p>
+						<p class="workflow-example-title fragment" data-fragment-index="1">
+							Example: Data Analysis Workflow
+						</p>
+						<div class="workflow-caption fragment" data-fragment-index="5">
+							<p>Shared resource budgets</p>
+							<p class="fragment" data-fragment-index="6">
+								<strong>Which configuration for each agent?</strong>
+							</p>
+						</div>
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="1136"
+							height="450"
+							viewBox="0 0 1136 450"
+							class="workflow-illustration"
+							role="img"
+							aria-labelledby="workflow-title workflow-description"
+							style="font-family: var(--r-main-font, Manrope, Arial, sans-serif)"
+						>
+							<title id="workflow-title">Illustrative agentic workflow</title>
+							<desc id="workflow-description">
+								The database feeds the Retriever. The Analyzer produces text analysis and the
+								Visualizer produces plots. All three agents exchange information bidirectionally.
+							</desc>
+
+							<defs>
+								<marker
+									id="workflow-arrow"
+									viewBox="0 0 12 12"
+									refX="8"
+									refY="6"
+									markerWidth="12"
+									markerHeight="12"
+									markerUnits="userSpaceOnUse"
+									orient="auto-start-reverse"
+								>
+									<path d="M1 1 11 6 1 11Z" fill="#102c53" />
+								</marker>
+							</defs>
+
+							<!-- Links and endpoints share the same column centers: 216, 568, 920. -->
+							<g fill="none" stroke="#102c53" stroke-width="2.5" stroke-linecap="round">
+								<g
+									id="workflow-peer-links"
+									marker-start="url(#workflow-arrow)"
+									marker-end="url(#workflow-arrow)"
+								>
+									<path
+										id="workflow-retriever-analyzer"
+										data-transfer-step="2"
+										class="fragment"
+										data-fragment-index="2"
+										d="M277 151H507"
+									/>
+									<path
+										id="workflow-analyzer-visualizer"
+										data-transfer-step="3"
+										class="fragment"
+										data-fragment-index="3"
+										d="M629 151H859"
+									/>
+									<path
+										id="workflow-retriever-visualizer"
+										class="fragment"
+										data-fragment-index="4"
+										d="M228 88L242 73C312 -2 824 -2 894 73L908 88"
+									/>
+								</g>
+								<g id="workflow-data-links" marker-end="url(#workflow-arrow)">
+									<path
+										id="workflow-database-retriever"
+										class="fragment"
+										data-fragment-index="1"
+										data-transfer-step="1"
+										d="M216 319V249"
+									/>
+									<path
+										id="workflow-analyzer-text"
+										data-transfer-step="2"
+										data-transfer-delay="850"
+										class="fragment"
+										data-fragment-index="2"
+										d="M568 249V319"
+									/>
+									<path
+										id="workflow-visualizer-plots"
+										data-transfer-step="3"
+										data-transfer-delay="850"
+										class="fragment"
+										data-fragment-index="3"
+										d="M920 249V319"
+									/>
+								</g>
+							</g>
+
+							<g
+								id="workflow-agents"
+								text-anchor="middle"
+								fill="#102c53"
+								font-size="29"
+								font-weight="700"
+							>
+								<g
+									id="workflow-retriever"
+									class="fragment"
+									data-fragment-index="1"
+									transform="translate(216 99)"
+								>
+									<circle cy="52" r="48" fill="#e3effd" />
+									<image href="assets/icons/agent-blue.svg" x="-34" y="18" width="68" height="68" />
+									<text y="137">Retriever</text>
+								</g>
+								<g
+									id="workflow-analyzer"
+									class="fragment"
+									data-fragment-index="2"
+									transform="translate(568 99)"
+								>
+									<circle cy="52" r="48" fill="#e8f4df" />
+									<image
+										href="assets/icons/agent-green.svg"
+										x="-34"
+										y="18"
+										width="68"
+										height="68"
+									/>
+									<text y="137">Analyzer</text>
+								</g>
+								<g
+									id="workflow-visualizer"
+									class="fragment"
+									data-fragment-index="3"
+									transform="translate(920 99)"
+								>
+									<circle cy="52" r="48" fill="#fff2d6" />
+									<image href="assets/icons/agent-gold.svg" x="-34" y="18" width="68" height="68" />
+									<text y="137">Visualizer</text>
+								</g>
+							</g>
+
+							<g
+								id="workflow-data"
+								text-anchor="middle"
+								fill="#102c53"
+								font-size="24"
+								font-weight="500"
+							>
+								<g
+									id="workflow-database"
+									class="fragment"
+									data-fragment-index="1"
+									transform="translate(216 331)"
+								>
+									<image href="assets/icons/database.svg" x="-27" width="54" height="54" />
+									<text y="87">Database</text>
+								</g>
+								<g
+									id="workflow-text-analysis"
+									class="fragment"
+									data-fragment-index="2"
+									transform="translate(568 331)"
+								>
+									<image href="assets/icons/document.svg" x="-27" width="54" height="54" />
+									<text y="87">Text analysis</text>
+								</g>
+								<g
+									id="workflow-plots"
+									class="fragment"
+									data-fragment-index="3"
+									transform="translate(920 331)"
+								>
+									<image href="assets/icons/plot.svg" x="-27" width="54" height="54" />
+									<text y="87">Plots</text>
+								</g>
+							</g>
+						</svg>
+					</div>
+					<span class="footer" data-id="footer-arco">ARCO</span>
+					<img
+						class="logo"
+						src="assets/polimi/polimi-horizontal-blue.svg#footer"
+						alt="Politecnico di Milano"
+					/>
+					<aside class="notes">
+						<p>
+							To understand the motivation behind this work, let us first introduce Agents and
+							Agentic Workflows.
+						</p>
+						<p>
+							An agent uses a large language model to decide how to carry out an assigned task. An
+							agentic workflow coordinates multiple agents, each handling a different part of a
+							broader objective.
+						</p>
+						<p>
+							Some common applications are software engineering, language translation, customer
+							support or research assistants.
+						</p>
+						<p>
+							Focusing for example on a data analysis problem we may solve it by defining a
+							Retriever agent, whose goal is obtain the relevant data from a database.
+						</p>
+						<p>
+							Then an Analyzer that might interpret the retrieved data and produce a textual
+							analysis.
+						</p>
+						<p>An finally a Visualizer might use that analysis to produce plots.</p>
+						<p>
+							Additionally all of these components might be connected to each other so that they can
+							follow dynamic execution paths to solve more complex queries.
+						</p>
+						<p>
+							Finally, we may even want to solve these problems under specific time and energy
+							budgets. Spending more time or energy on one agent leaves less for the others. Which
+							configurations should we use, and for which agents?
+						</p>
+						<p>
+							To answer that, we need to measure how configurations behave, use those measurements
+							to guide our choices. These are the two main objectives of this thesis.
+						</p>
+					</aside>
+				</section>
+
+				<!-- Research objectives: each build shares the same manually assigned number. -->
+				<section data-auto-animate data-slide-number="2">
+					<h2 class="slide-title">Research Objectives</h2>
+					<aside class="notes">
+						<p>First, a framework for defining, executing and profiling agentic workflows.</p>
+					</aside>
+
+					<div class="content">
+						<div class="boxes">
+							<div class="box fragment" data-id="framework-box">
+								<header data-id="framework-header">
+									<span class="box-index" data-id="objective-framework-number">01</span>A Framework
+									for Profiling
+								</header>
+								<div data-id="obj-framework-content">
+									<ul>
+										<li>Tailored for Research</li>
+										<li>On-device Inference</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<span class="footer" data-id="footer-arco">ARCO</span>
+					<img
+						class="logo"
+						src="assets/polimi/polimi-horizontal-blue.svg#footer"
+						alt="Politecnico di Milano"
+					/>
+				</section>
+
+				<section data-auto-animate data-slide-number="2">
+					<h2 class="slide-title">Research Objectives</h2>
+
+					<div class="content">
+						<div class="boxes">
+							<div class="box" data-id="framework-box">
+								<header data-id="framework-header">
+									<span class="box-index" data-id="objective-framework-number">01</span>A Framework
+									for Profiling
+								</header>
+								<div data-id="obj-framework-content">
+									<ul>
+										<li>Tailored for Research</li>
+										<li>On-device Inference</li>
+									</ul>
+								</div>
+							</div>
+
+							<div class="box" data-id="rl-box">
+								<header data-id="rl-header">
+									<span class="box-index" data-id="objective-rl-number">02</span>RL Model
+									Integration
+								</header>
+								<div data-id="rl-box-content">
+									Dynamic configuration selection under time and energy constraints
+								</div>
+							</div>
+						</div>
+					</div>
+					<aside class="notes">
+						<p>
+							Second, training and integration a pre-existing RL model to select configurations at
+							runtime in resource constrained environments.
+						</p>
+					</aside>
+
+					<span class="footer" data-id="footer-arco">ARCO</span>
+					<img
+						class="logo"
+						src="assets/polimi/polimi-horizontal-blue.svg#footer"
+						alt="Politecnico di Milano"
+					/>
+				</section>
+
+				<section data-auto-animate data-slide-number="2">
+					<h2 class="slide-title">Research Objectives</h2>
+
+					<div class="content">
+						<div class="boxes">
+							<div class="box" data-id="framework-box">
+								<header data-id="framework-header">
+									<span class="box-index" data-id="objective-framework-number">01</span>A Framework
+									for Profiling
+								</header>
+								<div data-id="obj-framework-content">
+									<ul>
+										<li>Tailored for Research</li>
+										<li>On-device Inference</li>
+									</ul>
+								</div>
+							</div>
+
+							<div class="box" data-id="rl-box">
+								<header data-id="rl-header">
+									<span class="box-index" data-id="objective-rl-number">02</span>RL Model
+									Integration
+								</header>
+								<div data-id="rl-box-content">
+									Dynamic configuration selection under time and energy constraints
+								</div>
+							</div>
+
+							<svg
+								class="box-bracket"
+								viewBox="0 0 1136 64"
+								role="img"
+								aria-label="Both contributions are evaluated together in the experimental campaign"
+							>
+								<path
+									d="M375 0 V20 H761 V0 M568 20 V64"
+									fill="none"
+									stroke="#8195ad"
+									stroke-width="2"
+								/>
+								<rect x="466" y="26" width="204" height="24" fill="white" />
+								<text x="568" y="44" text-anchor="middle" font-size="18" fill="#526a87">
+									Evaluated together
+								</text>
+							</svg>
+
+							<div class="box" data-id="experimental-box" style="--box-bg: #e6f6ff">
+								<header>
+									<span class="box-index" data-id="objective-experimental-number">03</span
+									>Experimental Study
+								</header>
+								<div>
+									<ul>
+										<li>Framework Flexibility</li>
+										<li>RL effectiveness</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<span class="footer" data-id="footer-arco">ARCO</span>
+					<img
+						class="logo"
+						src="assets/polimi/polimi-horizontal-blue.svg#footer"
+						alt="Politecnico di Milano"
+					/>
+					<aside class="notes">
+						<p>
+							Third, an experimental study to assess the framework’s flexibility and evaluate the
+							policies through actual executions.
+						</p>
+
+						<!-- PREVIOUS NOTES — preserved for comparison; not part of the active script.
+						<p>
+							Third, an experimental study aimed at assessing both the flexibility of the framework
+							in implementing different agentic workflows and the effectiveness of the RL-based
+							runtime optimization approach through a case study on a data analysis workflow.
+						</p>
+						-->
+					</aside>
+				</section>
+
+				<!-- Contribution 1 divider -->
+				<section class="section-cover" data-auto-animate aria-labelledby="framework-divider-title">
+					<p class="section-index" aria-label="Contribution 1 of 3">01 / 03</p>
+					<div class="content">
+						<h2 id="framework-divider-title">ARCO Framework</h2>
+						<p class="section-subtitle">Abstractions, High-Level features and benchmarking</p>
+					</div>
+
+					<span class="footer" data-id="footer-arco">ARCO</span>
+					<img
+						class="logo"
+						src="assets/polimi/polimi-horizontal-blue.svg#footer"
+						alt="Politecnico di Milano"
+					/>
+					<aside class="notes">
+						<p>
+							Starting with the first contribution. The ARCO framework has been designed to offer a
+							set of abstractions, a set of high-level features and a set of tools for
+							experimentation and benchmarking.
+						</p>
+					</aside>
+				</section>
+
+				<!-- Contribution 1: common execution and evaluation infrastructure -->
+				<section
+					data-auto-animate
+					data-slide-number="3"
+					data-contribution="1"
+					aria-labelledby="architecture-execution-title"
+				>
+					<h2 class="slide-title" id="architecture-execution-title" data-id="architecture-title">
+						ARCO : Abstractions and Features
+					</h2>
+
+					<div class="content architecture-overview">
+						<div class="architecture-abstractions fragment" data-fragment-index="0">
+							<p>Researchers define <strong>application and evaluation logic</strong></p>
+							<div class="architecture-icon-row">
+								<div class="architecture-icon">
+									<img src="assets/icons/workflow.svg" alt="" />
+									<span>Workflow</span>
+								</div>
+								<div class="architecture-relation">
+									<span>composed of</span>
+									<span class="architecture-arrow" aria-hidden="true"></span>
+								</div>
+								<div class="architecture-icon">
+									<img src="assets/icons/agent-blue.svg" alt="" />
+									<span>Agent</span>
+								</div>
+								<div class="architecture-relation">
+									<span>evaluates outputs</span>
+									<span
+										class="architecture-arrow architecture-arrow--left"
+										aria-hidden="true"
+									></span>
+								</div>
+								<div class="architecture-icon">
+									<img src="assets/icons/evaluator.svg" alt="" />
+									<span>Evaluator</span>
+								</div>
+							</div>
+						</div>
+						<div class="architecture-foundation fragment" data-fragment-index="1">
+							<div>
+								<h3>ARCO Core</h3>
+								<p>Execution and profiling</p>
+							</div>
+							<div class="architecture-features">
+								<h3>Main Features</h3>
+								<ul>
+									<li>Agent configurability</li>
+									<li>Best-of-N · Iterative Refinement</li>
+									<li>Automated Profiling</li>
+									<li>Execution Persistency</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+
+					<span class="footer" data-id="footer-arco">ARCO</span>
+					<img
+						class="logo"
+						src="assets/polimi/polimi-horizontal-blue.svg#footer"
+						alt="Politecnico di Milano"
+					/>
+					<aside class="notes">
+						<p>
+							The researcher will start by implementing the Agent, and defining how they are
+							orchestrated into a Workflow specifying the required application logic that they want
+							to test.
+						</p>
+						<p>
+							Then they'll provide implementation of how each of these Agents will be evaluated,
+							through the Evaluator abstraction, and define a set of input prompts on which the
+							workflow is going to be evaluated.
+						</p>
+						<p>
+							After this first steps, the framework will take care of external configuration of
+							these agents, best-of-N generation and iterative refinement implementations, execution
+							persistency, benchmarking and automated-profiling of each agent.
+						</p>
+					</aside>
+				</section>
+
+				<!-- Contribution 1: generation, execution, and analysis -->
+				<section
+					data-auto-animate
+					data-slide-number="5"
+					data-contribution="1"
+					aria-labelledby="experimental-pipeline-title"
+				>
+					<h2 class="slide-title" id="experimental-pipeline-title" data-id="architecture-title">
+						ARCO : Tools
+					</h2>
+					<div class="content">
+						<p>The experimental pipeline:</p>
+						<div
+							class="process"
+							role="group"
+							aria-label="Generation produces a reference dataset; execution produces evaluated traces and metrics; analysis produces dashboards"
+						>
+							<div class="process-stage">
+								<h3>Generate</h3>
+								<p>Build reference data with frontier models.</p>
+								<code>arco generate-benchmark</code>
+							</div>
+							<span class="process-arrow fragment" data-fragment-index="0" aria-hidden="true"
+								>→</span
+							>
+							<div class="process-stage fragment" data-fragment-index="0">
+								<h3>Benchmark</h3>
+								<p>Evaluate candidate local-AI configurations.</p>
+								<code>arco benchmark</code>
+							</div>
+							<span class="process-arrow fragment" data-fragment-index="1" aria-hidden="true"
+								>→</span
+							>
+							<div class="process-stage fragment" data-fragment-index="1">
+								<h3>Analyze</h3>
+								<p>Generates an Interactive Dashboard for analysis.</p>
+								<code>arco analyze-benchmark</code>
+							</div>
+						</div>
+					</div>
+					<span class="footer" data-id="footer-arco">ARCO</span>
+					<img
+						class="logo"
+						src="assets/polimi/polimi-horizontal-blue.svg#footer"
+						alt="Politecnico di Milano"
+					/>
+					<aside class="notes">
+						<p>
+							Regarding the set of tools that ARCO provides, the most important are the one used to
+							carry out the reproducible, three-stage experimental campaigns.
+						</p>
+						<p>
+							First, the generation stage allows researchers to construct a reference dataset by
+							executing the workflow, for instance using a frontier model.
+						</p>
+						<p>
+							Second, the execution stage evaluates different candidate configurations against the
+							same reference dataset, automatically collecting quality and resource consumption
+							metrics.
+						</p>
+						<p>
+							Finally, the analysis stage provides interactive dashboards for comparing
+							configurations, investigating quality–resource trade-offs and inspecting individual
+							execution traces.
+						</p>
+					</aside>
+				</section>
+
+				<!-- Contribution 2 divider -->
+				<section
+					class="section-cover"
+					data-auto-animate
+					aria-labelledby="optimization-divider-title"
+				>
+					<p class="section-index" aria-label="Contribution 2 of 3">02 / 03</p>
+					<div class="content">
+						<h2 id="optimization-divider-title">RL model Integration</h2>
+						<p class="section-subtitle">Training for the profiles and External endpoint</p>
+					</div>
+					<span class="footer" data-id="footer-arco">ARCO</span>
+					<img
+						class="logo"
+						src="assets/polimi/polimi-horizontal-blue.svg#footer"
+						alt="Politecnico di Milano"
+					/>
+					<aside class="notes">
+						<p>Moving to the second contribution, the integration of the pre-existing RL models.</p>
+					</aside>
+				</section>
+
+				<!-- Contribution 2: policy objective, configuration choices, and offline learning -->
+				<section
+					data-auto-animate
+					data-slide-number="6"
+					data-contribution="2"
+					aria-labelledby="rl-policy-title"
+				>
+					<h2 class="slide-title" id="rl-policy-title">RL models: objective and training</h2>
+					<div class="content">
+						<div class="rl-policy-pictograms">
+							<div class="rl-policy-point">
+								<img class="rl-policy-icon" src="assets/icons/quality-target.svg" alt="" />
+								<h3>Preserve quality</h3>
+								<p>Time and energy budgets</p>
+							</div>
+							<div class="rl-policy-point fragment" data-fragment-index="0">
+								<img class="rl-policy-icon" src="assets/icons/configuration-catalogue.svg" alt="" />
+								<h3>Choose a configuration</h3>
+								<p>ARCO-profiled catalogue</p>
+							</div>
+							<div class="rl-policy-point fragment" data-fragment-index="1">
+								<img class="rl-policy-icon" src="assets/icons/training-brain.svg" alt="" />
+								<h3>Train offline</h3>
+								<p>Simulated trace replay</p>
+							</div>
+						</div>
+					</div>
+					<span class="footer" data-id="footer-arco">ARCO</span>
+					<img
+						class="logo"
+						src="assets/polimi/polimi-horizontal-blue.svg#footer"
+						alt="Politecnico di Milano"
+					/>
+					<aside class="notes">
+						<p>
+							The objective of this models was to dynamically adapt agent configurations to the
+							available resources, improving budget compliance while preserving output quality
+							whenever possible.
+						</p>
+						<p>
+							The policy selects a configuration from a predefined configuration catalogue of
+							profiled execution through the ARCO framework.
+						</p>
+						<p>
+							Exploting these profiles, the policy learns through a profile-based simulator,
+							replaying augmented versions of the recorded execution traces.
+						</p>
+					</aside>
+				</section>
+
+				<!-- Contribution 2: runtime interaction protocol with ARCO -->
+				<section
+					data-auto-animate
+					data-slide-number="7"
+					data-contribution="2"
+					aria-labelledby="architecture-runtime-title"
+				>
+					<h2 class="slide-title" id="architecture-runtime-title" data-id="architecture-title">
+						RL service : interaction with ARCO
+					</h2>
+
+					<div class="content">
+						<svg
+							class="runtime-diagram"
+							viewBox="0 0 1136 430"
+							role="img"
+							aria-labelledby="runtime-diagram-title runtime-diagram-description"
+							data-agent="retriever"
+							data-phase="idle"
+						>
+							<title id="runtime-diagram-title">Runtime configuration in ARCO</title>
+							<desc id="runtime-diagram-description">
+								ARCO sends an observation based on profiles, workflow state, and remaining budget to
+								the RL service. The service returns a configuration ID. ARCO resolves it, applies
+								the configuration to the active agent, then repeats the exchange for the next agent.
+							</desc>
+							<defs>
+								<clipPath id="runtime-track-window">
+									<rect x="39" y="93" width="692" height="117" />
+								</clipPath>
+								<marker
+									id="runtime-arrowhead"
+									viewBox="0 0 10 10"
+									refX="9"
+									refY="5"
+									markerWidth="9"
+									markerHeight="9"
+									markerUnits="userSpaceOnUse"
+									orient="auto"
+								>
+									<path d="M0 0 10 5 0 10Z" fill="#526a87" />
+								</marker>
+							</defs>
+
+							<rect class="runtime-boundary" x="1" y="18" width="763" height="391" rx="16" />
+							<text class="runtime-heading" x="25" y="54">ARCO Core</text>
+							<rect x="925" y="226" width="210" height="136" rx="14" fill="#102c53" />
+							<text class="runtime-heading" x="947" y="272" fill="white">RL service</text>
+							<text x="947" y="306" fill="#d9e8f7">Learned policy</text>
+
+							<g text-anchor="middle">
+								<text class="runtime-muted" x="382" y="84">Active agent</text>
+								<circle cx="382" cy="136" r="39" class="runtime-active-ring" />
+								<g clip-path="url(#runtime-track-window)">
+									<g class="runtime-agent-track">
+										<g class="runtime-fixed-links">
+											<path d="M426 136H553" />
+											<path class="runtime-next-link" d="M642 136H769" />
+										</g>
+										<g class="runtime-agent runtime-retriever" transform="translate(382 136)">
+											<image
+												href="assets/icons/agent-blue.svg"
+												x="-29"
+												y="-29"
+												width="58"
+												height="58"
+											/>
+											<text y="61">Retriever</text>
+										</g>
+										<g class="runtime-agent runtime-analyzer" transform="translate(598 136)">
+											<image
+												href="assets/icons/agent-green.svg"
+												x="-29"
+												y="-29"
+												width="58"
+												height="58"
+											/>
+											<text y="61">Analyzer</text>
+										</g>
+										<g class="runtime-agent" transform="translate(814 136)">
+											<image
+												href="assets/icons/agent-gold.svg"
+												x="-29"
+												y="-29"
+												width="58"
+												height="58"
+											/>
+											<text y="61">Visualizer</text>
+										</g>
+									</g>
+								</g>
+							</g>
+
+							<g class="runtime-routes" fill="none">
+								<path data-route="request" d="M416 218V254Q416 266 428 266H919" />
+								<path data-route="response" d="M919 330H610" />
+								<path data-route="apply" d="M610 330H360Q348 330 348 318V218" />
+							</g>
+
+							<g class="fragment" data-fragment-index="0">
+								<text class="runtime-muted" x="28" y="251">Profiles · State · Budget</text>
+								<text class="runtime-observation-source" x="28" y="285">Observation</text>
+							</g>
+							<text class="runtime-route-label fragment" data-fragment-index="1" x="845" y="245">
+								Observation
+							</text>
+							<text class="runtime-route-label fragment" data-fragment-index="2" x="845" y="356">
+								Config ID
+							</text>
+							<g class="runtime-resolver" text-anchor="middle">
+								<rect x="525" y="308" width="170" height="44" rx="22" />
+								<image
+									href="assets/icons/configuration.svg"
+									x="535"
+									y="316"
+									width="28"
+									height="28"
+								/>
+								<text x="625" y="336" class="runtime-packet-label">Configuration</text>
+							</g>
+							<g class="runtime-applied" text-anchor="middle">
+								<circle cx="421" cy="108" r="17" fill="white" />
+								<image
+									href="assets/icons/configuration.svg"
+									x="407"
+									y="94"
+									width="28"
+									height="28"
+								/>
+								<text x="436" y="223" class="runtime-muted" text-anchor="start">Execute agent</text>
+							</g>
+							<g class="fragment" data-fragment-index="3" aria-hidden="true"></g>
+							<g class="fragment" data-fragment-index="4" aria-hidden="true"></g>
+
+							<g class="runtime-packet" data-packet="observation" aria-hidden="true">
+								<rect x="-72" y="-20" width="144" height="40" rx="20" />
+								<text class="runtime-packet-label" text-anchor="middle" y="6">Observation</text>
+							</g>
+							<g class="runtime-packet" data-packet="id" aria-hidden="true">
+								<rect x="-54" y="-20" width="108" height="40" rx="20" />
+								<text class="runtime-packet-label" text-anchor="middle" y="6">Config ID</text>
+							</g>
+							<g
+								class="runtime-packet runtime-config-packet"
+								data-packet="configuration"
+								aria-hidden="true"
+							>
+								<rect x="-78" y="-22" width="156" height="44" rx="22" />
+								<image
+									href="assets/icons/configuration.svg"
+									x="-68"
+									y="-14"
+									width="28"
+									height="28"
+								/>
+								<text class="runtime-packet-label" x="-32" y="6">Configuration</text>
+							</g>
+						</svg>
+					</div>
+
+					<span class="footer" data-id="footer-arco">ARCO</span>
+					<img
+						class="logo"
+						src="assets/polimi/polimi-horizontal-blue.svg#footer"
+						alt="Politecnico di Milano"
+					/>
+					<aside class="notes">
+						<p>
+							The service communicates with the ARCO core through an HTTP interface invoked before
+							the execution of an agent.
+						</p>
+						<p>
+							ARCO will construct an observation by combining benchmark-derived profiles with the
+							current workflow state and the remaining time and energy allowances.
+						</p>
+						<p>
+							This observation is sent to the RL service, which selects a configuration according to
+							its learned policy and returns the corresponding configuration identifiers.
+						</p>
+						<p>
+							ARCO then reconstructs the selected configuration and executes the agent accordingly.
+						</p>
+					</aside>
+				</section>
+
+				<!-- Contribution 3 divider: experimental slides follow here -->
+				<section class="section-cover" data-auto-animate aria-labelledby="evaluation-divider-title">
+					<p class="section-index" aria-label="Contribution 3 of 3">03 / 03</p>
+					<div class="content">
+						<h2 id="evaluation-divider-title">Experimental Study</h2>
+						<p class="section-subtitle">Framework flexibility and RL service evaluation</p>
+					</div>
+					<span class="footer" data-id="footer-arco">ARCO</span>
+					<img
+						class="logo"
+						src="assets/polimi/polimi-horizontal-blue.svg#footer"
+						alt="Politecnico di Milano"
+					/>
+					<aside class="notes">
+						<p>
+							Having introduced the framework, its experimental tools and the reinforcement learning
+							integration, we can now move to the experimental campaign and evaluate the proposed
+							approach.
+						</p>
+					</aside>
+				</section>
+
+				<!-- Experiment demo 1: replaceable architecture panel; Chapter 3, Workflows. -->
+				<section
+					data-auto-animate
+					data-slide-number="8"
+					data-contribution="3"
+					aria-labelledby="study-flexibility-title"
+				>
+					<h2 class="slide-title" id="study-flexibility-title">Framework Flexibility</h2>
+					<div class="content">
+						<div class="workflow-portfolio">
+							<div class="study-grid">
+								<div class="study-card fragment" data-fragment-index="0">
+									<h3>websearch-researcher</h3>
+									<p>Web search or common-knowledge branch fed<br />into a summary agent</p>
+								</div>
+								<div class="study-card fragment" data-fragment-index="1">
+									<h3>arco-assistant</h3>
+									<p>Single tool-using agent<br />Project inspection and editing</p>
+								</div>
+							</div>
+							<div class="study-stages fragment" data-fragment-index="2">
+								<p class="study-note">
+									<strong>SalesData Agent · Valenzisi and El Oukili</strong><br />
+									Same database and specialist structure, reimplemented in ARCO.
+								</p>
+								<div
+									class="study-flow"
+									aria-label="Shared specialists: Retriever, Analyzer, Visualizer"
+								>
+									<span>Retriever</span><i aria-hidden="true">·</i><span>Analyzer</span
+									><i aria-hidden="true">·</i><span>Visualizer</span>
+								</div>
+								<div class="study-grid fragment" style="--study-columns: 3" data-fragment-index="3">
+									<div class="study-card">
+										<h3>strict-sales</h3>
+										<p>Fixed pipeline</p>
+									</div>
+									<div class="study-card">
+										<h3>planned-sales</h3>
+										<p>Fixed initial plan</p>
+									</div>
+									<div class="study-card">
+										<h3>orchestrated-sales</h3>
+										<p>New routing decision after each operation</p>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<span class="footer" data-id="footer-arco">ARCO</span>
+					<img
+						class="logo"
+						src="assets/polimi/polimi-horizontal-blue.svg#footer"
+						alt="Politecnico di Milano"
+					/>
+					<aside class="notes">
+						<p>
+							To demonstrate the framework's flexibility, we first implemented multiple workflows.
+						</p>
+						<p>
+							The first one, websearch-researcher routes requests either to an agent that can search
+							the web and read pages, or to a common-knowledge agent that answers directly without
+							external tools. The resulting answers are summarized by a shared agent and exposed to
+							the user.
+						</p>
+						<p>
+							ARCO-assistant is instead a single agent that can inspect and modify the ARCO project,
+							using tools to read, create and edit files, and execute a limited set of bash
+							commands, mimicking popular coding agents.
+						</p>
+						<p>
+							We then reimplemented the SalesData Agent application from the previous thesis by
+							Valenzisi and El Oukili, using the same sales database and retaining its
+							three-specialist structure. The Retriever queries the database, the Analyzer
+							interprets the results, and the Visualizer generates charts.
+						</p>
+						<p>
+							Starting from this application, we implemented three variants that differ in their
+							orchestration. Strict-sales follows a fixed sequence. Planned-sales generates an
+							initial plan and follows it without further planning. Orchestrated-sales instead makes
+							a new model-based routing decision after each specialist operation.
+						</p>
+						<p>
+							Together, these five applications demonstrate the overall flexibility and some of the
+							different patterns supported by the same framework.
+						</p>
+					</aside>
+				</section>
+
+				<!-- Experimental setup: two separate datasets; Chapter 3, Dataset and Benchmark Protocol. -->
+				<section
+					data-auto-animate
+					data-slide-number="9"
+					data-contribution="3"
+					aria-labelledby="study-setup-title"
+				>
+					<h2 class="slide-title" id="study-setup-title">RL service evaluation</h2>
+					<div class="content">
+						<div class="diagram-layout">
+							<div class="diagram-caption fragment">
+								Evaluating the RL policies with real ARCO executions.
+							</div>
+							<div class="study-panel fragment">
+								<div class="study-grid">
+									<div class="study-card">
+										<h3>Profiling &amp; training prompts</h3>
+										<strong class="study-number">20</strong>
+									</div>
+									<div class="study-card study-card--accent">
+										<h3>Live evaluation prompts</h3>
+										<strong class="study-number">12</strong>
+									</div>
+								</div>
+								<p class="study-note">
+									<strong>4 shared difficulty levels</strong> across both datasets
+								</p>
+								<p class="study-note">
+									Local inference · Ollama / NVIDIA GB10<br />Energy estimates · CodeCarbon
+								</p>
+							</div>
+						</div>
+					</div>
+					<span class="footer" data-id="footer-arco">ARCO</span>
+					<img
+						class="logo"
+						src="assets/polimi/polimi-horizontal-blue.svg#footer"
+						alt="Politecnico di Milano"
+					/>
+					<aside class="notes">
+						<p>
+							Then, we moved on to the evaluation of the RL service using the planned-sales workflow
+							. The final objective was to characterize its quality, reliability and budget
+							compliance with real ARCO executions.
+						</p>
+						<p>
+							In order to do so we started by defining two separate datasets: twenty prompts for
+							exploration, profiling and offline RL training, and twelve prompts for live policy
+							evaluation. Categorizing all of them into the four difficulty levels for further
+							difficulty-based analyses.
+						</p>
+					</aside>
+				</section>
+
+				<!-- Experiment demo 2: stages 1–4, Chapter 4. No synthetic frontier points. -->
+				<section
+					data-auto-animate
+					data-slide-number="10"
+					data-contribution="3"
+					aria-labelledby="study-search-title"
+				>
+					<h2 class="slide-title" id="study-search-title">Narrowing the candidates</h2>
+					<div class="content">
+						<div class="study-stages">
+							<div class="study-stage fragment" data-fragment-index="0">
+								<span class="study-kicker">01</span>
+								<h3>Historical study</h3>
+								<p>
+									Reassess the inherited SalesData Agent configurations.<br /><strong
+										>Historical frontier changed → collect new profiles.</strong
+									>
+								</p>
+							</div>
+							<div class="study-stage fragment" data-fragment-index="1">
+								<span class="study-kicker">02</span>
+								<h3>Model comparison</h3>
+								<p>
+									8 candidates → 3 retained.<br /><strong
+										>Nemotron Bolt E4B · Gemma 26B A4B · Qwen 27B</strong
+									>
+								</p>
+							</div>
+							<div class="study-stage fragment" data-fragment-index="2">
+								<span class="study-kicker">03</span>
+								<h3>Reasoning</h3>
+								<p>
+									Higher energy, no consistent overall quality gain.<br /><strong
+										>Disabled for subsequent profiling.</strong
+									>
+								</p>
+							</div>
+							<div class="study-stage fragment" data-fragment-index="3">
+								<span class="study-kicker">04</span>
+								<h3>Planner sensitivity</h3>
+								<p>
+									All tested models matched initial reference plans.<br /><strong
+										>Gemma retained as an experimental control.</strong
+									>
+								</p>
+							</div>
+						</div>
+					</div>
+					<span class="footer" data-id="footer-arco">ARCO</span>
+					<img
+						class="logo"
+						src="assets/polimi/polimi-horizontal-blue.svg#footer"
+						alt="Politecnico di Milano"
+					/>
+					<aside class="notes">
+						<p>
+							The first stage focused on narrowing the available configuration that we wanted to
+							profile and use for RL training
+						</p>
+						<p>
+							Since our sales application reimplements the work of Valenzisi and El Oukili, we began
+							by asking whether their previously identified quality–energy trade-offs also held in
+							our implementation and deployment environment.
+						</p>
+						<p>
+							We therefore re-evaluated their candidate configurations. None of the configurations
+							on the historical frontier remained Pareto-efficient in the current evaluation.
+							Motivating deployment-specific model and configuartion search.
+						</p>
+						<p>
+							Second, we compared eight candidate models and retained three complementary
+							alternatives: Nemotron Bolt E4B as a low-energy option, Gemma 26B A4B as a balanced
+							choice, and Qwen 27B as a higher-quality but more expensive option. This selection
+							also allows all three models to remain resident in memory in our deployment.
+						</p>
+						<p>
+							Third, we tested model-native reasoning. It substantially increased energy consumption
+							without a consistent overall quality advantage possibly explained by the phenomenon of
+							LLM overthinking. We therefore disabled reasoning in subsequent profiling to keep the
+							search space manageable.
+						</p>
+						<p>
+							Fourth, we varied the Planner configuration. All tested models matched the reference
+							plans. We retained Gemma to preserve an all-Gemma experimental baseline and isolate
+							specialist effects.
+						</p>
+					</aside>
+				</section>
+
+				<!-- Chapter 4: Five native Auto-Animate states connect profiling, its finding, and training. -->
+				<section
+					data-auto-animate
+					data-slide-number="11"
+					data-contribution="3"
+					aria-labelledby="study-profiles-title"
+				>
+					<h2 class="slide-title" id="study-profiles-title" data-id="catalogue-title">
+						Building the configuration catalogue
+					</h2>
+					<div class="content">
+						<div class="boxes boxes--connected study-training-catalogue">
+							<div class="box box--independent study-catalogue-result">
+								<div class="box-surface" data-id="catalogue-result-box" aria-hidden="true"></div>
+								<h3 data-id="catalogue-profile-header">Benchmark profiles</h3>
+								<h3 class="study-catalogue-count" data-id="catalogue-config-count">
+									18 configs per specialist
+								</h3>
+								<p class="study-catalogue-formula" data-id="catalogue-formula">
+									3 models × 3 temperatures<br />× 2 refinement settings
+								</p>
+								<p class="study-note" data-id="catalogue-profiling-method">
+									One specialist varied;<br />others kept fixed.
+								</p>
+							</div>
+						</div>
+					</div>
+					<span class="footer" data-id="footer-arco">ARCO</span>
+					<img
+						class="logo"
+						src="assets/polimi/polimi-horizontal-blue.svg#footer"
+						alt="Politecnico di Milano"
+					/>
+					<aside class="notes">
+						<p>
+							After this initial phase, we focused on building the configuration catalog for RL
+							training. By varying one specialist at a time and keeping the other agents fixed to
+							the baseline. We tested 18 distinct configurations varying model, temperatures and
+							refinement maximum iterations.
+						</p>
+					</aside>
+				</section>
+
+				<section
+					data-auto-animate
+					data-slide-number="11"
+					data-contribution="3"
+					aria-labelledby="study-profiles-insight-title"
+				>
+					<h2 class="slide-title" id="study-profiles-insight-title" data-id="catalogue-title">
+						Building the configuration catalogue
+					</h2>
+					<div class="content">
+						<div class="study-catalogue-stack">
+							<div class="boxes boxes--connected study-training-catalogue">
+								<div class="box box--independent study-catalogue-result">
+									<div class="box-surface" data-id="catalogue-result-box" aria-hidden="true"></div>
+									<h3 data-id="catalogue-profile-header">Benchmark profiles</h3>
+									<h3 class="study-catalogue-count" data-id="catalogue-config-count">
+										18 configs per specialist
+									</h3>
+									<p class="study-catalogue-formula" data-id="catalogue-formula">
+										3 models × 3 temperatures<br />× 2 refinement settings
+									</p>
+									<p class="study-note" data-id="catalogue-profiling-method">
+										One specialist varied;<br />others kept fixed.
+									</p>
+								</div>
+							</div>
+							<span class="study-annotation-line" aria-hidden="true"></span>
+							<div class="box study-catalogue-insight" data-id="catalogue-insight-box">
+								<h3 data-id="catalogue-insight-header">Showed high potential for RL</h3>
+								<p>Effects depend on <strong>specialist agent and difficulty</strong>.</p>
+							</div>
+						</div>
+					</div>
+					<span class="footer" data-id="footer-arco">ARCO</span>
+					<img
+						class="logo"
+						src="assets/polimi/polimi-horizontal-blue.svg#footer"
+						alt="Politecnico di Milano"
+					/>
+					<aside class="notes">
+						<p>
+							Since the effects depended on the specialist and task difficulty, and were extremely
+							non-homogeneous, it revealed to be a high potential environment for difficulty-based
+							dynamic configuration selection.
+						</p>
+					</aside>
+				</section>
+
+				<!-- Chapter 4: First carry the catalogue into a centered benchmark-profiles card. -->
+				<section
+					data-auto-animate
+					data-slide-number="12"
+					data-contribution="3"
+					aria-labelledby="study-training-profiles-title"
+				>
+					<h2 class="slide-title" id="study-training-profiles-title" data-id="training-title">
+						Policy training
+					</h2>
+					<div class="content">
+						<div class="boxes boxes--connected study-training-pipeline" style="--columns: 3">
+							<div class="box box--independent study-training-card">
+								<div class="box-surface" data-id="catalogue-result-box" aria-hidden="true"></div>
+								<h3 data-id="catalogue-profile-header">Benchmark profiles</h3>
+								<h3 class="study-catalogue-count" data-id="catalogue-config-count">
+									18 configs per specialist
+								</h3>
+								<p
+									class="study-catalogue-formula study-catalogue-detail--retired"
+									data-id="catalogue-formula"
+									aria-hidden="true"
+								>
+									3 models × 3 temperatures<br />× 2 refinement settings
+								</p>
+								<p
+									class="study-note study-catalogue-detail--retired"
+									data-id="catalogue-profiling-method"
+									aria-hidden="true"
+								>
+									One specialist varied;<br />others kept fixed.
+								</p>
+							</div>
+						</div>
+					</div>
+					<span class="footer" data-id="footer-arco">ARCO</span>
+					<img
+						class="logo"
+						src="assets/polimi/polimi-horizontal-blue.svg#footer"
+						alt="Politecnico di Milano"
+					/>
+					<aside class="notes">
+						<p>These profiles were used for policy training</p>
+					</aside>
+				</section>
+
+				<!-- Reveal the offline simulator and its training budget scales on the next click. -->
+				<section
+					data-auto-animate
+					data-slide-number="12"
+					data-contribution="3"
+					aria-labelledby="study-training-title"
+				>
+					<h2 class="slide-title" id="study-training-title" data-id="training-title">
+						Policy training
+					</h2>
+					<div class="content">
+						<div class="boxes boxes--connected study-training-pipeline" style="--columns: 3">
+							<div class="box box--independent study-training-card">
+								<div class="box-surface" data-id="catalogue-result-box" aria-hidden="true"></div>
+								<h3 data-id="catalogue-profile-header">Benchmark profiles</h3>
+								<h3 class="study-catalogue-count" data-id="catalogue-config-count">
+									18 configs per specialist
+								</h3>
+								<p
+									class="study-catalogue-formula study-catalogue-detail--retired"
+									data-id="catalogue-formula"
+									aria-hidden="true"
+								>
+									3 models × 3 temperatures<br />× 2 refinement settings
+								</p>
+								<p
+									class="study-note study-catalogue-detail--retired"
+									data-id="catalogue-profiling-method"
+									aria-hidden="true"
+								>
+									One specialist varied;<br />others kept fixed.
+								</p>
+							</div>
+							<span class="box-connector" data-id="profiles-to-simulator" aria-hidden="true"
+								>→</span
+							>
+							<div class="box study-training-card" data-id="catalogue-simulator-box">
+								<h3 data-id="catalogue-simulator-header">Offline simulator</h3>
+								<p data-id="catalogue-training-scales">
+									Training budget scales<br /><strong>0.3–1.0</strong>
+								</p>
+							</div>
+						</div>
+					</div>
+					<span class="footer" data-id="footer-arco">ARCO</span>
+					<img
+						class="logo"
+						src="assets/polimi/polimi-horizontal-blue.svg#footer"
+						alt="Politecnico di Milano"
+					/>
+					<aside class="notes">
+						<p>
+							By using them with the Offline profile-based simulator, we replayed the previously
+							sampled trajectories during a 1000-iteration training process. We repeated the process
+							on with multiple training budget scales.
+						</p>
+					</aside>
+				</section>
+
+				<section
+					data-auto-animate
+					data-slide-number="12"
+					data-contribution="3"
+					aria-labelledby="study-training-output-title"
+				>
+					<h2 class="slide-title" id="study-training-output-title" data-id="training-title">
+						Policy training
+					</h2>
+					<div class="content">
+						<div class="boxes boxes--connected study-training-pipeline" style="--columns: 3">
+							<div class="box box--independent study-training-card">
+								<div class="box-surface" data-id="catalogue-result-box" aria-hidden="true"></div>
+								<h3 data-id="catalogue-profile-header">Benchmark profiles</h3>
+								<h3 class="study-catalogue-count" data-id="catalogue-config-count">
+									18 configs per specialist
+								</h3>
+								<p
+									class="study-catalogue-formula study-catalogue-detail--retired"
+									data-id="catalogue-formula"
+									aria-hidden="true"
+								>
+									3 models × 3 temperatures<br />× 2 refinement settings
+								</p>
+								<p
+									class="study-note study-catalogue-detail--retired"
+									data-id="catalogue-profiling-method"
+									aria-hidden="true"
+								>
+									One specialist varied;<br />others kept fixed.
+								</p>
+							</div>
+							<span class="box-connector" data-id="profiles-to-simulator" aria-hidden="true"
+								>→</span
+							>
+							<div class="box study-training-card" data-id="catalogue-simulator-box">
+								<h3 data-id="catalogue-simulator-header">Offline simulator</h3>
+								<p data-id="catalogue-training-scales">
+									Training budget scales<br /><strong>0.3–1.0</strong>
+								</p>
+							</div>
+							<span class="box-connector" aria-hidden="true">→</span>
+							<div class="box box--independent study-training-card" style="--box-bg: #e6f6ff">
+								<div class="box-surface" data-id="catalogue-policies-box" aria-hidden="true"></div>
+								<h3 class="study-policies-label" data-id="catalogue-policies-label">
+									9 Trained policies
+								</h3>
+							</div>
+						</div>
+					</div>
+					<span class="footer" data-id="footer-arco">ARCO</span>
+					<img
+						class="logo"
+						src="assets/polimi/polimi-horizontal-blue.svg#footer"
+						alt="Politecnico di Milano"
+					/>
+					<aside class="notes">
+						<p>
+							The training campaign produced nine policies. Eight were trained at budget scales from
+							1.0 down to 0.3, in steps of 0.1. An additional policy was trained at scale 1.0 with a
+							different entropy setting, controlling exploration during training.
+						</p>
+						<p>The resulting policies were then frozen for deployment.</p>
+					</aside>
+				</section>
+
+				<!-- Experiment demo 4: Chapter 4, Evaluation Through the ARCO Framework. -->
+				<section
+					data-auto-animate
+					data-slide-number="13"
+					data-contribution="3"
+					aria-labelledby="study-live-title"
+				>
+					<h2 class="slide-title" id="study-live-title">Live evaluation</h2>
+					<div class="content">
+						<div class="study-matchup">
+							<div
+								class="box box--independent study-card study-card--accent"
+								style="--box-bg: #e6f6ff"
+							>
+								<div class="box-surface" data-id="catalogue-policies-box" aria-hidden="true"></div>
+								<h3 class="study-policies-label" data-id="catalogue-policies-label">
+									9 Trained policies
+								</h3>
+							</div>
+							<span class="study-versus">vs</span>
+							<div class="study-card"><h3>Static Gemma baseline</h3></div>
+						</div>
+						<div class="study-budget" aria-label="Deployment budget scales: 1.0, 0.7, 0.5, 0.3">
+							<strong>Deployment budget scales</strong>
+							<span>1.0</span><span>0.7</span><span>0.5</span><span>0.3</span>
+						</div>
+					</div>
+					<span class="footer" data-id="footer-arco">ARCO</span>
+					<img
+						class="logo"
+						src="assets/polimi/polimi-horizontal-blue.svg#footer"
+						alt="Politecnico di Milano"
+					/>
+					<aside class="notes">
+						<p>
+							Finally, we deployed these policies through ARCO, without further learning, and
+							compared them against a static baseline using Gemma for all three specialists.
+						</p>
+						<p>
+							We tested four deployment budget scales. We tested policies both at their nominal
+							training scale and at different deployment scales.
+						</p>
+					</aside>
+				</section>
+
+				<!-- Restyled policy heatmaps: assets/experiments/arco-policy-heatmaps.svg. -->
+				<section
+					data-auto-animate
+					data-slide-number="14"
+					data-contribution="3"
+					aria-labelledby="study-policy-grid-title"
+				>
+					<h2 class="slide-title" id="study-policy-grid-title">
+						Policies across deployment budgets
+					</h2>
+					<div class="content">
+						<figure class="study-figure study-figure--full">
+							<img
+								src="assets/experiments/arco-policy-heatmaps.svg"
+								alt="Nine trained policies and a static Gemma baseline at deployment budget scales 1.0, 0.7, 0.5 and 0.3. Left: either-budget violation rates. Right: mean specialist quality among nonfailed executions, with execution-failure rates in parentheses."
+							/>
+						</figure>
+					</div>
+					<span class="footer" data-id="footer-arco">ARCO</span>
+					<img
+						class="logo"
+						src="assets/polimi/polimi-horizontal-blue.svg#footer"
+						alt="Politecnico di Milano"
+					/>
+					<aside class="notes">
+						<p>
+							This figure brings together budget compliance, quality and execution failures. Each
+							row represents a trained policy, and each column a deployment budget scale. The static
+							Gemma baseline is shown at the bottom.
+						</p>
+						<p>
+							On the left, lower values mean fewer budget violations. On the right, higher values
+							mean better quality among nonfailed executions, while the percentages in parentheses
+							report failure rates.
+						</p>
+						<p>
+							Let us focus on deployment scale 0.5. The policy trained at that same scale reduces
+							violations from 66.7 percent to 2.8 percent. However, 16.7 percent of its executions
+							fail, compared with none for the static baseline, and mean quality among nonfailed
+							executions falls from 0.853 to 0.636.
+						</p>
+						<p>
+							Some policies also improve compliance outside their training scale. For example, the
+							policy trained at 0.4 has no budget violations at deployment scale 0.5, but 22.2
+							percent of its executions fail. Its nonfailed mean quality is 0.680.
+						</p>
+						<p>
+							The result is promising cross-budget behaviour, but not consistently preserved quality
+							and reliability. At the tightest deployment scale, 0.3, every tested policy still has
+							substantial violations. No policy is best across all operating conditions.
+						</p>
+						<p>
+							These trade-offs also motivated inspecting the execution traces and the evaluation
+							scores assigned to failed invocations.
+						</p>
+					</aside>
+				</section>
+
+				<!-- Experiment demo 6: Chapter 4, Execution Failures and Evaluator Scores. -->
+				<section
+					data-auto-animate
+					data-slide-number="15"
+					data-contribution="3"
+					aria-labelledby="study-evaluator-title"
+				>
+					<h2 class="slide-title" id="study-evaluator-title">An evaluator blind spot</h2>
+					<div class="content">
+						<div class="study-evaluator-finding">
+							<p class="study-evaluator-count"><strong>189 / 191</strong></p>
+							<p>Error-reporting Visualizer calls<br />received positive reference scores.</p>
+							<p class="study-evaluator-takeaway fragment" data-fragment-index="0">
+								Misleading scores can enter <strong>training profiles</strong>.
+							</p>
+						</div>
+					</div>
+					<span class="footer" data-id="footer-arco">ARCO</span>
+					<img
+						class="logo"
+						src="assets/polimi/polimi-horizontal-blue.svg#footer"
+						alt="Politecnico di Milano"
+					/>
+					<aside class="notes">
+						<p>
+							Trace inspection exposed an evaluation issue: 189 of 191 Visualizer invocations
+							reporting runtime errors received positive reference scores.
+						</p>
+						<p>
+							Such scores can distort training profiles. Expecially since the simulator also did not
+							explicitly model execution failures. Therefore generating policies which were not
+							aware of these execution fails.
+						</p>
+					</aside>
+				</section>
+
+				<!-- Experiment demo 7: conclusion, not an additional experiment. -->
+				<section data-auto-animate data-slide-number="16" aria-labelledby="study-conclusions-title">
+					<h2 class="slide-title" id="study-conclusions-title">Conclusions</h2>
+					<div class="content">
+						<div class="columns">
+							<div class="study-summary">
+								<div>
+									<h3><span class="box-index">01</span>Flexible framework</h3>
+									<p>Custom workflows · Profiling · Experiments</p>
+								</div>
+								<div>
+									<h3><span class="box-index">02</span>Adaptive RL policies</h3>
+									<p>Budget-aware configuration selection</p>
+								</div>
+								<div>
+									<h3><span class="box-index">03</span>Quality and reliability limits</h3>
+									<p>Compliance alone is not enough</p>
+								</div>
+							</div>
+							<div class="study-future-work">
+								<h3>Future work</h3>
+								<ul>
+									<li>
+										<strong>Reliable evaluation &amp;<br />failure-aware training</strong>
+									</li>
+									<li>General-purpose agents</li>
+									<li>Difficulty estimation</li>
+									<li>Online RL</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+					<span class="footer" data-id="footer-arco">ARCO</span>
+					<img
+						class="logo"
+						src="assets/polimi/polimi-horizontal-blue.svg#footer"
+						alt="Politecnico di Milano"
+					/>
+					<aside class="notes">
+						<p>To conclude, the experimental campaign showed three results</p>
+						<p>
+							The ARCO framework shows a flexible structure capable of representing many custom
+							workflows, and allows researchers to profile and define experiments with ease
+						</p>
+						<p>
+							The RL policies instead showed a promising budget adapting dynamic behaviour being
+							capable of finding interesting configuration trade-offs and promising
+							budget-compliance improvements.
+						</p>
+						<p>
+							At the same time, due to the current evaluation system and training process, their
+							promising behaviour as general optimizers remains accompanied by reliability and
+							quality trade-offs.
+						</p>
+						<p>
+							The first priority is to improve evaluator reliability, regenerate the training
+							profiles, and retrain policies with explicit awareness of execution failures. Live
+							evaluation can then test whether the budget-compliance gains hold without sacrificing
+							quality and reliability.
+						</p>
+						<p>
+							Future expansions to this work may include building additional general purpose agents
+							for the framework or introducing a difficulty estimator module which could be useful
+							for multiple runtime optimization techniques. Regarding the RL application, one could
+							also adapt ARCO as an online RL environment, and automating policy evaluation during
+							training using the ARCO framework to detect overfitting scenarios and generalization
+							capabilities
+						</p>
+					</aside>
+				</section>
+
+				<!-- Closing slide -->
+				<section class="section-cover" data-auto-animate aria-labelledby="closing-title">
+					<div class="content">
+						<h2 id="closing-title">Thank you</h2>
+						<p class="section-subtitle">for your attention</p>
+					</div>
+					<span class="footer" data-id="footer-arco">ARCO</span>
+					<img
+						class="logo"
+						src="assets/polimi/polimi-horizontal-blue.svg#footer"
+						alt="Politecnico di Milano"
+					/>
+					<aside class="notes">
+						<p>Thank you for your attention.</p>
+					</aside>
+				</section>
+			</div>
+		</div>
+
+		<script src="dist/reveal.js"></script>
+		<script src="dist/plugin/notes.js"></script>
+		<script src="assets/diagrams/rl-runtime.js"></script>
+		<script>
+			function setupWorkflowTransfers() {
+				const svg = document.querySelector('svg.workflow-illustration');
+				if (!svg) return;
+
+				const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+				const layer = document.createElementNS(svg.namespaceURI, 'g');
+				layer.setAttribute('aria-hidden', 'true');
+				layer.setAttribute('fill', '#102c53');
+				svg.append(layer);
+
+				let frame;
+				let activeStep;
+				function playTransfers() {
+					const step =
+						!reducedMotion.matches && Reveal.getCurrentSlide()?.contains(svg)
+							? Math.min(Reveal.getIndices().f ?? -1, 4)
+							: null;
+					if (step === activeStep) return;
+					activeStep = step;
+					cancelAnimationFrame(frame);
+					layer.replaceChildren();
+					if (step === null) return;
+
+					const loop = step === 4;
+					const paths = svg.querySelectorAll(
+						loop ? '#workflow-peer-links path' : `[data-transfer-step="${step}"]`
+					);
+					let cycleDuration = 0;
+					const transfers = Array.from(paths, (path) => {
+						const dot = document.createElementNS(svg.namespaceURI, 'circle');
+						dot.setAttribute('visibility', 'hidden');
+						layer.append(dot);
+						const length = path.getTotalLength();
+						const duration = Math.max(850, length * 2.2);
+						const delay = loop ? cycleDuration : Number(path.dataset.transferDelay ?? 0);
+						cycleDuration += duration + 540;
+						return { path, dot, length, duration, delay };
+					});
+
+					const started = performance.now();
+					function draw(now) {
+						let active = false;
+						const elapsed = now - started;
+						const cycleTime = loop ? elapsed % cycleDuration : elapsed;
+						const reverse = loop && Math.floor(elapsed / cycleDuration) % 2 === 1;
+						for (const { path, dot, length, duration, delay } of transfers) {
+							const progress = (cycleTime - delay) / duration;
+							const visible = progress >= 0 && progress < 1;
+							dot.setAttribute('visibility', visible ? 'visible' : 'hidden');
+							if (visible) {
+								const easedProgress = (1 - Math.cos(Math.PI * progress)) / 2;
+								const inset = 14;
+								const position = reverse ? 1 - easedProgress : easedProgress;
+								const point = path.getPointAtLength(inset + (length - 2 * inset) * position);
+								const sizeProgress = Math.min(progress / 0.18, (1 - progress) / 0.18, 1);
+								dot.setAttribute('r', 5.5 * Math.sin((sizeProgress * Math.PI) / 2));
+								dot.setAttribute('cx', point.x);
+								dot.setAttribute('cy', point.y);
+							}
+							active ||= loop || progress < 1;
+						}
+						if (active) frame = requestAnimationFrame(draw);
+						else layer.replaceChildren();
+					}
+					frame = requestAnimationFrame(draw);
+				}
+
+				for (const event of ['ready', 'slidechanged', 'fragmentshown', 'fragmenthidden']) {
+					Reveal.on(event, playTransfers);
+				}
+				reducedMotion.addEventListener('change', playTransfers);
+			}
+
+			setupWorkflowTransfers();
+			setupRuntimeDiagram(Reveal);
+			Reveal.initialize({
+				hash: true,
+				width: 1280,
+				height: 720,
+				center: true,
+				transition: 'none',
+				autoAnimate: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+				autoAnimateDuration: 0.8,
+				autoSlide: 0,
+				autoSlideStoppable: false,
+				controls: false,
+				// Set data-slide-number on a section; omit it to hide the number.
+				slideNumber: (slide) => [slide?.dataset.slideNumber ?? ''],
+				plugins: [RevealNotes],
+			});
+		</script>
+	</body>
+</html>

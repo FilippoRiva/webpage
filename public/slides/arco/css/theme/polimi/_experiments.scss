@@ -1,0 +1,217 @@
+// Experiment layouts use slide pixels; Reveal scales the whole canvas.
+.reveal .content {
+	.study-note { margin: 20px 0 0; font-size: 21px; line-height: 1.4; color: #526a87; }
+	.study-number { display: block; font-size: 58px; font-weight: 700; line-height: 1.1; letter-spacing: -0.04em; }
+	.study-kicker {
+		display: block;
+		margin-bottom: 10px;
+		font-size: 18px;
+		font-weight: 500;
+		letter-spacing: 0.04em;
+		color: #526a87;
+	}
+
+	.study-grid {
+		display: grid;
+		grid-template-columns: repeat(var(--study-columns, 2), minmax(0, 1fr));
+		gap: 16px;
+	}
+
+	.study-card {
+		box-sizing: border-box;
+		padding: 20px;
+		border: 1px solid #c2cedc;
+		border-radius: 10px;
+		background: #f1f5fa;
+		font-size: 22px;
+		line-height: 1.35;
+
+		h3 { margin: 0 0 12px; font-size: 25px; line-height: 1.25; }
+		p { margin: 0 0 12px; }
+		> :last-child { margin-bottom: 0; }
+	}
+	.study-card--accent { border-color: #8db6cb; background: #e6f6ff; }
+
+	.study-flow {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 10px;
+		font-size: 21px;
+		line-height: 1.3;
+
+		span { padding: 10px 12px; border-radius: 6px; background: #e6f6ff; }
+		i { font-style: normal; color: #8195ad; }
+	}
+
+	.study-stages { display: grid; gap: 12px; }
+	.study-stage {
+		display: grid;
+		grid-template-columns: 36px 202px minmax(0, 1fr);
+		align-items: center;
+		gap: 16px;
+		padding: 14px 18px;
+		border-left: 3px solid #8db6cb;
+		background: #f1f5fa;
+
+		.study-kicker { margin: 0; }
+		h3 { margin: 0; font-size: 23px; line-height: 1.25; }
+		p { margin: 0; font-size: 22px; line-height: 1.35; }
+	}
+
+	.workflow-portfolio {
+		flex: 1;
+		min-height: 0;
+		display: grid;
+		grid-template-rows: minmax(0, 1fr) minmax(0, 1.7fr);
+		gap: 18px;
+
+		.study-card { display: flex; flex-direction: column; justify-content: center; padding: 18px; }
+		.study-card h3 { font-size: 26px; }
+		.study-note { margin: 0; font-size: 18px; }
+		.study-stages { min-height: 0; grid-template-rows: auto auto minmax(0, 1fr); gap: 8px; }
+		.study-flow {
+			font-size: 20px;
+			span { padding: 8px 12px; }
+		}
+	}
+	.study-panel { grid-area: diagram; }
+
+	// A finding belongs below its source; process arrows run left to right.
+	.study-catalogue-stack, .study-training-catalogue, .study-training-pipeline {
+		width: 100%;
+		align-self: center;
+	}
+	.study-catalogue-stack, .study-training-catalogue { max-width: 960px; }
+	.study-catalogue-stack { display: flex; flex-direction: column; align-items: center; }
+	.study-training-catalogue, .study-training-pipeline { align-items: stretch; }
+	.study-training-pipeline { max-width: 1040px; }
+	.study-annotation-line { flex: 0 0 24px; width: 1px; background: #8195ad; }
+
+	.study-catalogue-result, .study-training-card {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		text-align: center;
+
+		.study-catalogue-count { font-size: 22px; font-weight: 400; line-height: 1.4; }
+	}
+	.study-catalogue-result {
+		min-height: 260px;
+		padding: 26px;
+
+		h3 { margin: 0 0 18px; font-size: 28px; line-height: 1.25; }
+		.study-catalogue-count { margin: 0 0 16px; }
+		p { margin: 0; font-size: 23px; line-height: 1.4; }
+		.study-note { margin: 18px 0 0; font-size: 18px; line-height: 1.35; }
+	}
+	.study-catalogue-insight {
+		flex: none;
+		width: 400px;
+		max-width: 100%;
+		padding: 16px 20px;
+		border-color: #8db6cb;
+		background: #e6f6ff;
+		text-align: center;
+
+		h3 { margin: 0 0 8px; font-size: 23px; line-height: 1.25; }
+		p { margin: 0; font-size: 20px; line-height: 1.4; }
+	}
+	.study-training-card {
+		min-height: 220px;
+		padding: 22px;
+
+		h3 { margin: 0 0 16px; font-size: 26px; line-height: 1.25; }
+		p { margin: 0; font-size: 22px; line-height: 1.4; }
+		.study-catalogue-count { margin: 0; }
+		> :last-child { margin-bottom: 0; }
+
+		// Keep departing labels matched so Reveal fades them instead of snapping.
+		.study-catalogue-detail--retired {
+			position: absolute;
+			left: calc(50% - 193px);
+			right: auto;
+			opacity: 0;
+			pointer-events: none;
+			user-select: none;
+		}
+		.study-catalogue-formula { top: 90px; font-size: 23px; }
+		.study-note { top: 156px; margin: 0; font-size: 18px; line-height: 1.35; }
+	}
+
+	// Fixed text bounds prevent rewrapping or recentering as the frame narrows.
+	// 386px is the original 440px card minus its padding and borders.
+	[data-id="catalogue-profile-header"], .study-catalogue-count,
+	.study-catalogue-formula, .study-policies-label, .box--independent .study-note {
+		width: 386px;
+		align-self: center;
+		text-align: center;
+		white-space: nowrap;
+	}
+
+	.study-budget {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 18px;
+		margin-top: 40px;
+		font-size: 22px;
+
+		strong { flex: 0 0 100%; margin: 0; text-align: center; font-size: 24px; }
+		span { min-width: 56px; padding: 8px 14px; border-radius: 6px; background: #eef4f9; text-align: center; }
+	}
+	.study-matchup {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr);
+		gap: 24px;
+
+		.study-card { display: flex; align-items: center; justify-content: center; min-height: 132px; text-align: center; }
+		.study-card h3 { margin: 0; font-size: 32px; }
+		.study-versus { align-self: center; text-align: center; font-size: 26px; color: #526a87; }
+	}
+
+	// Default figure panel; --full fills the available content without cropping.
+	.study-figure {
+		grid-area: diagram;
+		margin: 0;
+		width: 680px;
+
+		img { display: block; width: 100%; max-width: 100%; max-height: 400px; object-fit: contain; margin: 0; border: 0; }
+		figcaption { margin-top: 12px; font-size: 19px; line-height: 1.35; color: #526a87; }
+	}
+	.study-figure--full {
+		width: 100%;
+		height: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+
+		img { flex: 0 0 100%; height: auto; max-height: 100%; }
+	}
+
+	.study-evaluator-finding {
+		text-align: center;
+
+		p { margin: 0; font-size: 30px; line-height: 1.4; }
+		.study-evaluator-count { margin-bottom: 20px; font-size: 96px; line-height: 1; }
+		.study-evaluator-takeaway { margin-top: 36px; font-size: 26px; line-height: 1.35; }
+	}
+	.study-summary {
+		display: grid;
+		gap: 20px;
+
+		h3 { margin: 0 0 8px; font-size: 28px; }
+		p { margin: 0; font-size: 24px; line-height: 1.35; }
+	}
+	.study-future-work {
+		padding: 28px;
+		border-radius: 12px;
+		background: #102c53;
+		color: #fff;
+
+		h3 { margin: 0 0 24px; font-size: 28px; color: #fff; }
+		ul { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
+		li { margin: 0; font-size: 26px; line-height: 1.3; }
+	}
+}

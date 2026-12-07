@@ -1,0 +1,98 @@
+.reveal .content.workflow-layout {
+	display: block;
+}
+
+.reveal .workflow-definition {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	align-content: center;
+	justify-content: start;
+	grid-template-columns: max-content 44px max-content;
+	gap: 16px 22px;
+	padding-inline: 8%;
+	font-size: 38px;
+}
+
+.reveal .workflow-definition p {
+	display: grid;
+	grid-column: 1 / -1;
+	grid-template-columns: subgrid;
+	align-items: center;
+	margin: 0;
+}
+
+.reveal .workflow-definition-arrow {
+	position: relative;
+	height: 2px;
+	margin-right: 2px;
+	border-radius: 2px;
+	background: #526a87;
+}
+
+.reveal .workflow-definition-arrow::after {
+	content: '';
+	position: absolute;
+	top: 50%;
+	right: 0;
+	width: 10px;
+	height: 10px;
+	border-top: 2px solid #526a87;
+	border-right: 2px solid #526a87;
+	transform: translateY(-50%) rotate(45deg);
+}
+
+.reveal .workflow-examples {
+	margin: 0;
+	font-size: 24px;
+	color: #526a87;
+	text-align: left;
+}
+
+.reveal .workflow-example-title {
+	margin: 14px 0 0;
+	font-size: 26px;
+	font-weight: 700;
+}
+
+.reveal .workflow-caption {
+	position: absolute;
+	top: calc(50% + 55px);
+	right: 0;
+	width: calc(33.3333% - 12px);
+	transform: translateY(-50%);
+	font-size: 30px;
+	line-height: 1.35;
+	text-align: left;
+}
+
+.reveal .workflow-caption p {
+	margin: 0;
+}
+
+.reveal .workflow-caption p + p {
+	margin-top: 24px;
+}
+
+.reveal .workflow-layout .workflow-illustration {
+	position: absolute;
+	top: calc(50% + 55px);
+	left: 3%;
+	display: block;
+	width: 94%;
+	height: auto;
+	aspect-ratio: 1136 / 450;
+	transform: translateY(-50%);
+	pointer-events: none;
+}
+
+.reveal .workflow-layout:has(.workflow-caption.visible) .workflow-illustration {
+	left: 0;
+	width: calc(66.6667% - 24px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.reveal .workflow-layout .workflow-illustration {
+		transition: width 400ms ease-in-out, left 400ms ease-in-out;
+	}
+}

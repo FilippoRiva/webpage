@@ -40,7 +40,7 @@ const pageUrl = (language: Locale) => {
       <PhiLogo label={t.replayLogo} />
       <nav class="navigation" aria-label={t.navigation}>
         <a href={localePath(locale)} aria-current={isHome ? 'page' : undefined}>{t.home}</a>
-        <a href={localePath(locale, 'projects/')} aria-current={!isHome ? 'page' : undefined}>{t.projects}</a>
+        <a href={localePath(locale, 'projects/')} aria-current={pagePath.startsWith('projects/') ? 'page' : undefined}>{t.projects}</a>
       </nav>
       <nav class="language-switch" aria-label={t.language}>
         {locales.map((language) => (
