@@ -285,3 +285,15 @@
 	border-radius: 50%;
 	background: #eff4fa;
 }
+
+.reveal .objective-source {
+	position: absolute;
+	left: var(--slide-gutter);
+	bottom: 57px;
+	margin: 0;
+	color: #526a87;
+	font-size: 15px;
+	line-height: 1.4;
+
+	sup { font-size: 0.75em; }
+}

@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="460" viewBox="0 0 780 460"
+     role="img" aria-labelledby="effects-title effects-desc" font-family="Manrope, Arial, sans-serif" fill="#102c53">
+  <title id="effects-title">Changes in agent-level quality</title>
+  <desc id="effects-desc">Two heatmaps compare raising the refinement cap and raising temperature across three agents, three models, and four task difficulties. Red indicates lower quality and blue indicates higher quality, in percentage points.</desc>
+  <text x="311" y="24" text-anchor="middle" font-size="21" font-weight="700">Refinement cap 1 → 2</text>
+  <text x="624" y="24" text-anchor="middle" font-size="21" font-weight="700">Temperature 0.15 → 0.85</text>
+  <text x="202" y="57" text-anchor="middle" font-size="17" font-weight="700">D1</text>
+  <text x="275" y="57" text-anchor="middle" font-size="17" font-weight="700">D2</text>
+  <text x="348" y="57" text-anchor="middle" font-size="17" font-weight="700">D3</text>
+  <text x="421" y="57" text-anchor="middle" font-size="17" font-weight="700">D4</text>
+  <text x="155" y="89" text-anchor="end" font-size="15" fill="#526a87">Bolt</text>
+  <rect x="166" y="67" width="71" height="32" rx="3" fill="#d2dde6"><title>Retriever · Bolt · D1: +1.9 percentage points</title></rect>
+  <rect x="239" y="67" width="71" height="32" rx="3" fill="#f3eeec"><title>Retriever · Bolt · D2: -0.3 percentage points</title></rect>
+  <rect x="312" y="67" width="71" height="32" rx="3" fill="#f7f7f6"><title>Retriever · Bolt · D3: +0.0 percentage points</title></rect>
+  <rect x="385" y="67" width="71" height="32" rx="3" fill="#7fa3c1"><title>Retriever · Bolt · D4: +9.8 percentage points</title></rect>
+  <text x="155" y="123" text-anchor="end" font-size="15" fill="#526a87">Gemma</text>
+  <text x="4" y="123" font-size="17" font-weight="700">Retriever</text>
+  <rect x="166" y="101" width="71" height="32" rx="3" fill="#c6d5e0"><title>Retriever · Gemma · D1: +2.8 percentage points</title></rect>
+  <rect x="239" y="101" width="71" height="32" rx="3" fill="#f7f7f6"><title>Retriever · Gemma · D2: +0.0 percentage points</title></rect>
+  <rect x="312" y="101" width="71" height="32" rx="3" fill="#e3c6c0"><title>Retriever · Gemma · D3: -3.2 percentage points</title></rect>
+  <rect x="385" y="101" width="71" height="32" rx="3" fill="#f7f7f6"><title>Retriever · Gemma · D4: +0.0 percentage points</title></rect>
+  <text x="155" y="157" text-anchor="end" font-size="15" fill="#526a87">Qwen</text>
+  <rect x="166" y="135" width="71" height="32" rx="3" fill="#c6d5e0"><title>Retriever · Qwen · D1: +2.8 percentage points</title></rect>
+  <rect x="239" y="135" width="71" height="32" rx="3" fill="#deb9b2"><title>Retriever · Qwen · D2: -4.4 percentage points</title></rect>
+  <rect x="312" y="135" width="71" height="32" rx="3" fill="#f7f7f6"><title>Retriever · Qwen · D3: +0.0 percentage points</title></rect>
+  <rect x="385" y="135" width="71" height="32" rx="3" fill="#e5cac5"><title>Retriever · Qwen · D4: -2.8 percentage points</title></rect>
+  <text x="155" y="200" text-anchor="end" font-size="15" fill="#526a87">Bolt</text>
+  <rect x="166" y="178" width="71" height="32" rx="3" fill="#c3d2df"><title>Analyzer · Bolt · D1: +3.1 percentage points</title></rect>
+  <rect x="239" y="178" width="71" height="32" rx="3" fill="#e4c7c2"><title>Analyzer · Bolt · D2: -3.1 percentage points</title></rect>
+  <rect x="312" y="178" width="71" height="32" rx="3" fill="#b6c9d9"><title>Analyzer · Bolt · D3: +4.2 percentage points</title></rect>
+  <rect x="385" y="178" width="71" height="32" rx="3" fill="#abc2d4"><title>Analyzer · Bolt · D4: +5.2 percentage points</title></rect>
+  <text x="155" y="234" text-anchor="end" font-size="15" fill="#526a87">Gemma</text>
+  <text x="4" y="234" font-size="17" font-weight="700">Analyzer</text>
+  <rect x="166" y="212" width="71" height="32" rx="3" fill="#e5eaee"><title>Analyzer · Gemma · D1: +0.7 percentage points</title></rect>
+  <rect x="239" y="212" width="71" height="32" rx="3" fill="#f7f7f6"><title>Analyzer · Gemma · D2: +0.0 percentage points</title></rect>
+  <rect x="312" y="212" width="71" height="32" rx="3" fill="#e0e7ec"><title>Analyzer · Gemma · D3: +1.0 percentage points</title></rect>
+  <rect x="385" y="212" width="71" height="32" rx="3" fill="#e0e7ec"><title>Analyzer · Gemma · D4: +1.0 percentage points</title></rect>
+  <text x="155" y="268" text-anchor="end" font-size="15" fill="#526a87">Qwen</text>
+  <rect x="166" y="246" width="71" height="32" rx="3" fill="#f3eeec"><title>Analyzer · Qwen · D1: -0.3 percentage points</title></rect>
+  <rect x="239" y="246" width="71" height="32" rx="3" fill="#f7f7f6"><title>Analyzer · Qwen · D2: +0.0 percentage points</title></rect>
+  <rect x="312" y="246" width="71" height="32" rx="3" fill="#ead7d3"><title>Analyzer · Qwen · D3: -1.8 percentage points</title></rect>
+  <rect x="385" y="246" width="71" height="32" rx="3" fill="#f7f7f6"><title>Analyzer · Qwen · D4: +0.0 percentage points</title></rect>
+  <text x="155" y="311" text-anchor="end" font-size="15" fill="#526a87">Bolt</text>
+  <rect x="166" y="289" width="71" height="32" rx="3" fill="#c8d6e1"><title>Visualizer · Bolt · D1: +2.7 percentage points</title></rect>
+  <rect x="239" y="289" width="71" height="32" rx="3" fill="#c0d0de"><title>Visualizer · Bolt · D2: +3.3 percentage points</title></rect>
+  <rect x="312" y="289" width="71" height="32" rx="3" fill="#e2c2bc"><title>Visualizer · Bolt · D3: -3.6 percentage points</title></rect>
+  <rect x="385" y="289" width="71" height="32" rx="3" fill="#9db8ce"><title>Visualizer · Bolt · D4: +6.6 percentage points</title></rect>
+  <text x="155" y="345" text-anchor="end" font-size="15" fill="#526a87">Gemma</text>
+  <text x="4" y="345" font-size="17" font-weight="700">Visualizer</text>
+  <rect x="166" y="323" width="71" height="32" rx="3" fill="#e1e8ec"><title>Visualizer · Gemma · D1: +0.9 percentage points</title></rect>
+  <rect x="239" y="323" width="71" height="32" rx="3" fill="#f7f7f6"><title>Visualizer · Gemma · D2: +0.0 percentage points</title></rect>
+  <rect x="312" y="323" width="71" height="32" rx="3" fill="#f7f7f6"><title>Visualizer · Gemma · D3: +0.0 percentage points</title></rect>
+  <rect x="385" y="323" width="71" height="32" rx="3" fill="#f0e7e4"><title>Visualizer · Gemma · D4: -0.7 percentage points</title></rect>
+  <text x="155" y="379" text-anchor="end" font-size="15" fill="#526a87">Qwen</text>
+  <rect x="166" y="357" width="71" height="32" rx="3" fill="#e1e8ec"><title>Visualizer · Qwen · D1: +0.9 percentage points</title></rect>
+  <rect x="239" y="357" width="71" height="32" rx="3" fill="#f3f4f4"><title>Visualizer · Qwen · D2: +0.1 percentage points</title></rect>
+  <rect x="312" y="357" width="71" height="32" rx="3" fill="#f2eae8"><title>Visualizer · Qwen · D3: -0.5 percentage points</title></rect>
+  <rect x="385" y="357" width="71" height="32" rx="3" fill="#d1dce5"><title>Visualizer · Qwen · D4: +2.0 percentage points</title></rect>
+  <text x="515" y="57" text-anchor="middle" font-size="17" font-weight="700">D1</text>
+  <text x="588" y="57" text-anchor="middle" font-size="17" font-weight="700">D2</text>
+  <text x="661" y="57" text-anchor="middle" font-size="17" font-weight="700">D3</text>
+  <text x="734" y="57" text-anchor="middle" font-size="17" font-weight="700">D4</text>
+  <rect x="479" y="67" width="71" height="32" rx="3" fill="#e5cac5"><title>Retriever · Bolt · D1: -2.8 percentage points</title></rect>
+  <rect x="552" y="67" width="71" height="32" rx="3" fill="#f7f7f6"><title>Retriever · Bolt · D2: +0.0 percentage points</title></rect>
+  <rect x="625" y="67" width="71" height="32" rx="3" fill="#f7f7f6"><title>Retriever · Bolt · D3: +0.0 percentage points</title></rect>
+  <rect x="698" y="67" width="71" height="32" rx="3" fill="#28669b"><title>Retriever · Bolt · D4: +20.8 percentage points</title></rect>
+  <rect x="479" y="101" width="71" height="32" rx="3" fill="#dfbbb5"><title>Retriever · Gemma · D1: -4.2 percentage points</title></rect>
+  <rect x="552" y="101" width="71" height="32" rx="3" fill="#f7f7f6"><title>Retriever · Gemma · D2: +0.0 percentage points</title></rect>
+  <rect x="625" y="101" width="71" height="32" rx="3" fill="#afc5d6"><title>Retriever · Gemma · D3: +4.8 percentage points</title></rect>
+  <rect x="698" y="101" width="71" height="32" rx="3" fill="#f7f7f6"><title>Retriever · Gemma · D4: +0.0 percentage points</title></rect>
+  <rect x="479" y="135" width="71" height="32" rx="3" fill="#dfbbb5"><title>Retriever · Qwen · D1: -4.2 percentage points</title></rect>
+  <rect x="552" y="135" width="71" height="32" rx="3" fill="#f7f7f6"><title>Retriever · Qwen · D2: +0.0 percentage points</title></rect>
+  <rect x="625" y="135" width="71" height="32" rx="3" fill="#cbd8e3"><title>Retriever · Qwen · D3: +2.4 percentage points</title></rect>
+  <rect x="698" y="135" width="71" height="32" rx="3" fill="#dfbbb5"><title>Retriever · Qwen · D4: -4.2 percentage points</title></rect>
+  <rect x="479" y="178" width="71" height="32" rx="3" fill="#c3d2df"><title>Analyzer · Bolt · D1: +3.1 percentage points</title></rect>
+  <rect x="552" y="178" width="71" height="32" rx="3" fill="#c98479"><title>Analyzer · Bolt · D2: -10.4 percentage points</title></rect>
+  <rect x="625" y="178" width="71" height="32" rx="3" fill="#f3eeec"><title>Analyzer · Bolt · D3: -0.3 percentage points</title></rect>
+  <rect x="698" y="178" width="71" height="32" rx="3" fill="#96b3cb"><title>Analyzer · Bolt · D4: +7.3 percentage points</title></rect>
+  <rect x="479" y="212" width="71" height="32" rx="3" fill="#efe2df"><title>Analyzer · Gemma · D1: -1.0 percentage points</title></rect>
+  <rect x="552" y="212" width="71" height="32" rx="3" fill="#eddfdc"><title>Analyzer · Gemma · D2: -1.2 percentage points</title></rect>
+  <rect x="625" y="212" width="71" height="32" rx="3" fill="#efe3e0"><title>Analyzer · Gemma · D3: -0.9 percentage points</title></rect>
+  <rect x="698" y="212" width="71" height="32" rx="3" fill="#efe2df"><title>Analyzer · Gemma · D4: -1.0 percentage points</title></rect>
+  <rect x="479" y="246" width="71" height="32" rx="3" fill="#d6e0e8"><title>Analyzer · Qwen · D1: +1.6 percentage points</title></rect>
+  <rect x="552" y="246" width="71" height="32" rx="3" fill="#e9d3ce"><title>Analyzer · Qwen · D2: -2.1 percentage points</title></rect>
+  <rect x="625" y="246" width="71" height="32" rx="3" fill="#edf0f2"><title>Analyzer · Qwen · D3: +0.3 percentage points</title></rect>
+  <rect x="698" y="246" width="71" height="32" rx="3" fill="#efe2df"><title>Analyzer · Qwen · D4: -1.0 percentage points</title></rect>
+  <rect x="479" y="289" width="71" height="32" rx="3" fill="#f7f7f6"><title>Visualizer · Bolt · D1: +0.0 percentage points</title></rect>
+  <rect x="552" y="289" width="71" height="32" rx="3" fill="#e5eaee"><title>Visualizer · Bolt · D2: +0.7 percentage points</title></rect>
+  <rect x="625" y="289" width="71" height="32" rx="3" fill="#c8d6e1"><title>Visualizer · Bolt · D3: +2.7 percentage points</title></rect>
+  <rect x="698" y="289" width="71" height="32" rx="3" fill="#f7f7f6"><title>Visualizer · Bolt · D4: +0.0 percentage points</title></rect>
+  <rect x="479" y="323" width="71" height="32" rx="3" fill="#deb9b2"><title>Visualizer · Gemma · D1: -4.4 percentage points</title></rect>
+  <rect x="552" y="323" width="71" height="32" rx="3" fill="#e9d4d0"><title>Visualizer · Gemma · D2: -2.0 percentage points</title></rect>
+  <rect x="625" y="323" width="71" height="32" rx="3" fill="#baccdb"><title>Visualizer · Gemma · D3: +3.8 percentage points</title></rect>
+  <rect x="698" y="323" width="71" height="32" rx="3" fill="#b0c5d7"><title>Visualizer · Gemma · D4: +4.7 percentage points</title></rect>
+  <rect x="479" y="357" width="71" height="32" rx="3" fill="#ecdcd8"><title>Visualizer · Qwen · D1: -1.4 percentage points</title></rect>
+  <rect x="552" y="357" width="71" height="32" rx="3" fill="#efe3e0"><title>Visualizer · Qwen · D2: -0.9 percentage points</title></rect>
+  <rect x="625" y="357" width="71" height="32" rx="3" fill="#dde4ea"><title>Visualizer · Qwen · D3: +1.2 percentage points</title></rect>
+  <rect x="698" y="357" width="71" height="32" rx="3" fill="#97b3cb"><title>Visualizer · Qwen · D4: +7.2 percentage points</title></rect>
+  <rect x="318" y="404" width="8" height="10" fill="#ae402d"/>
+  <rect x="326" y="404" width="8" height="10" fill="#b04634"/>
+  <rect x="334" y="404" width="8" height="10" fill="#b34d3c"/>
+  <rect x="342" y="404" width="8" height="10" fill="#b65443"/>
+  <rect x="350" y="404" width="8" height="10" fill="#b95b4b"/>
+  <rect x="358" y="404" width="8" height="10" fill="#bb6253"/>
+  <rect x="366" y="404" width="8" height="10" fill="#be695b"/>
+  <rect x="374" y="404" width="8" height="10" fill="#c17063"/>
+  <rect x="382" y="404" width="8" height="10" fill="#c4786b"/>
+  <rect x="390" y="404" width="8" height="10" fill="#c78073"/>
+  <rect x="398" y="404" width="8" height="10" fill="#ca887c"/>
+  <rect x="406" y="404" width="8" height="10" fill="#ce9085"/>
+  <rect x="414" y="404" width="8" height="10" fill="#d1988e"/>
+  <rect x="422" y="404" width="8" height="10" fill="#d5a198"/>
+  <rect x="430" y="404" width="8" height="10" fill="#d8aaa2"/>
+  <rect x="438" y="404" width="8" height="10" fill="#dcb3ac"/>
+  <rect x="446" y="404" width="8" height="10" fill="#e0bdb7"/>
+  <rect x="454" y="404" width="8" height="10" fill="#e4c8c3"/>
+  <rect x="462" y="404" width="8" height="10" fill="#e9d4d0"/>
+  <rect x="470" y="404" width="8" height="10" fill="#efe2df"/>
+  <rect x="478" y="404" width="8" height="10" fill="#f7f7f6"/>
+  <rect x="486" y="404" width="8" height="10" fill="#e0e7ec"/>
+  <rect x="494" y="404" width="8" height="10" fill="#d1dce5"/>
+  <rect x="502" y="404" width="8" height="10" fill="#c4d3df"/>
+  <rect x="510" y="404" width="8" height="10" fill="#b8cbda"/>
+  <rect x="518" y="404" width="8" height="10" fill="#adc3d5"/>
+  <rect x="526" y="404" width="8" height="10" fill="#a3bcd1"/>
+  <rect x="534" y="404" width="8" height="10" fill="#99b5cc"/>
+  <rect x="542" y="404" width="8" height="10" fill="#8faec8"/>
+  <rect x="550" y="404" width="8" height="10" fill="#86a8c4"/>
+  <rect x="558" y="404" width="8" height="10" fill="#7da1c0"/>
+  <rect x="566" y="404" width="8" height="10" fill="#749bbc"/>
+  <rect x="574" y="404" width="8" height="10" fill="#6c95b9"/>
+  <rect x="582" y="404" width="8" height="10" fill="#6490b5"/>
+  <rect x="590" y="404" width="8" height="10" fill="#5c8ab1"/>
+  <rect x="598" y="404" width="8" height="10" fill="#5484ae"/>
+  <rect x="606" y="404" width="8" height="10" fill="#4c7faa"/>
+  <rect x="614" y="404" width="8" height="10" fill="#447aa7"/>
+  <rect x="622" y="404" width="8" height="10" fill="#3d74a4"/>
+  <rect x="630" y="404" width="8" height="10" fill="#356fa0"/>
+  <rect x="638" y="404" width="8" height="10" fill="#2e6a9d"/>
+  <text x="322" y="432" text-anchor="middle" font-size="15" fill="#526a87">-20</text>
+  <text x="482" y="432" text-anchor="middle" font-size="15" fill="#526a87">0</text>
+  <text x="642" y="432" text-anchor="middle" font-size="15" fill="#526a87">+20</text>
+  <text x="482" y="453" text-anchor="middle" font-size="16" fill="#526a87">Change in agent-level quality (percentage points)</text>
+</svg>
