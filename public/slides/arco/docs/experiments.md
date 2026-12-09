@@ -8,17 +8,16 @@ The earlier slides are unchanged. The closing slide now uses the standard brandi
 | Slide anchor | Demo visual | Candidate thesis figure |
 | --- | --- | --- |
 | `study-flexibility-title` | Two tool-use examples, then three inherited sales control strategies | `ch2-sales-workflows.pdf`, `ch2-poc-workflows.pdf` |
-| `study-setup-title` | Objectives, planned-sales scope, two datasets (20/12 prompts), four shared difficulty levels, execution environment | No figure needed |
 | `study-search-title` | Four steps narrowing the search | `ch4-static-model-energy-quality.pdf`; optionally `ch4-reasoning-energy-quality.pdf` |
 | `study-profiles-title` | Benchmark profiles: 18 configs per specialist, from 3 × 3 × 2 settings | `ch4-marginal-agent-difficulty-effects.pdf` |
 | `study-profiles-insight-title` | Smaller finding box below the catalogue, joined by a nondirectional line | Same finding, no additional figure |
 | `study-training-profiles-title` | Formula and method fade; the Benchmark profiles title and count remain centered | No figure needed |
 | `study-training-title` | Add offline simulator to the right of benchmark profiles; training scales 0.3–1.0 | No figure needed |
-| `study-training-output-title` | Add nine trained policies on the right, completing the pipeline | No figure needed |
+| `study-training-output-title` | Benchmark profiles from 20 training prompts, nine frozen policies, and live evaluation on 12 held-out prompts | No figure needed |
 | `study-live-title` | Trained-policies output moves into the comparison with static Gemma; deployment scales below | A simplified training-to-live-evaluation diagram |
-| `study-policy-grid-title` | Full-width policy heatmaps; compliance, quality and failure trade-offs | `assets/experiments/arco-policy-heatmaps.svg`, restyled from `ch4-rl-mixed-budget-outcomes.pdf` |
-| `study-evaluator-title` | Centered 189 / 191 finding; training-profile implication revealed on click | `ch4-rl-agent-error-evaluator-quality.pdf` |
-| `study-conclusions-title` | Three concise findings and a future-work panel, led by reliable evaluation and failure-aware training | No figure needed |
+| `study-policy-grid-title` | All nine policies and Static Gemma across deployment budgets, with the train-0.6 policy highlighted | `assets/experiments/policy-budget-lines.svg`, from the rollout results in `arco-policy-heatmaps.svg` |
+| `study-policy-tradeoff-title` | Three paired bars comparing Static Gemma with the train-0.6 policy at deployment 0.5 | Values from `arco-policy-heatmaps.svg` |
+| `study-conclusions-title` | Three concise findings and a future-work panel, led by failure-aware training | No figure needed |
 
 These are candidate replacements, not required additional slides. The four search
 steps are intentionally compressed into one slide for the 15-minute talk.

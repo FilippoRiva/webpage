@@ -350,7 +350,7 @@
 							<div class="box" data-id="rl-box">
 								<header data-id="rl-header">
 									<span class="box-index" data-id="objective-rl-number">02</span>RL Model
-									Integration
+									Integration<sup>1</sup>
 								</header>
 								<div data-id="rl-box-content">
 									Dynamic configuration selection under time and energy constraints
@@ -360,11 +360,14 @@
 					</div>
 					<aside class="notes">
 						<p>
-							Second, training and integration a pre-existing RL model to select configurations at
-							runtime in resource constrained environments.
+							Second, I integrated an RL model for dynamic configuration selection, developed
+							jointly by Politecnico di Milano and the University of Milano-Bicocca.
 						</p>
 					</aside>
 
+					<p class="objective-source" data-id="objective-rl-credit">
+						<sup>1</sup> RL approach by Filippini, Sedghani, Vizzari, Ciavotta and Ardagna (2026).
+					</p>
 					<span class="footer" data-id="footer-arco">ARCO</span>
 					<img
 						class="logo"
@@ -394,7 +397,7 @@
 							<div class="box" data-id="rl-box">
 								<header data-id="rl-header">
 									<span class="box-index" data-id="objective-rl-number">02</span>RL Model
-									Integration
+									Integration<sup>1</sup>
 								</header>
 								<div data-id="rl-box-content">
 									Dynamic configuration selection under time and energy constraints
@@ -434,6 +437,9 @@
 						</div>
 					</div>
 
+					<p class="objective-source" data-id="objective-rl-credit">
+						<sup>1</sup> RL approach by Filippini, Sedghani, Vizzari, Ciavotta and Ardagna (2026).
+					</p>
 					<span class="footer" data-id="footer-arco">ARCO</span>
 					<img
 						class="logo"
@@ -916,47 +922,179 @@
 					aria-labelledby="study-flexibility-title"
 				>
 					<h2 class="slide-title" id="study-flexibility-title">Framework Flexibility</h2>
-					<div class="content">
-						<div class="workflow-portfolio">
-							<div class="study-grid">
-								<div class="study-card fragment" data-fragment-index="0">
-									<h3>websearch-researcher</h3>
-									<p>Web search or common-knowledge branch fed<br />into a summary agent</p>
-								</div>
-								<div class="study-card fragment" data-fragment-index="1">
-									<h3>arco-assistant</h3>
-									<p>Single tool-using agent<br />Project inspection and editing</p>
-								</div>
-							</div>
-							<div class="study-stages fragment" data-fragment-index="2">
-								<p class="study-note">
-									<strong>SalesData Agent · Valenzisi and El Oukili</strong><br />
-									Same database and specialist structure, reimplemented in ARCO.
-								</p>
-								<div
-									class="study-flow"
-									aria-label="Shared specialists: Retriever, Analyzer, Visualizer"
-								>
-									<span>Retriever</span><i aria-hidden="true">·</i><span>Analyzer</span
-									><i aria-hidden="true">·</i><span>Visualizer</span>
-								</div>
-								<div class="study-grid fragment" style="--study-columns: 3" data-fragment-index="3">
-									<div class="study-card">
-										<h3>strict-sales</h3>
-										<p>Fixed pipeline</p>
-									</div>
-									<div class="study-card">
-										<h3>planned-sales</h3>
-										<p>Fixed initial plan</p>
-									</div>
-									<div class="study-card">
-										<h3>orchestrated-sales</h3>
-										<p>New routing decision after each operation</p>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
+					<svg
+						class="flexibility-diagram"
+						viewBox="42 112 1196 512"
+						role="img"
+						aria-labelledby="flexibility-diagram-title flexibility-diagram-description"
+					>
+						<title id="flexibility-diagram-title">Five workflows implemented in ARCO</title>
+						<desc id="flexibility-diagram-description">
+							The research router chooses web search or common knowledge. Both branches feed a
+							summary agent. The ARCO assistant calls project tools and receives their results. The
+							three SalesData variants share a database and three agents. Strict always runs
+							Retriever, Analyzer, then Visualizer. The planner chooses the steps before execution.
+							Run A uses all three agents, and Run B stops after Analyzer. The orchestrator chooses
+							the next agent after each operation.
+						</desc>
+						<defs>
+							<marker
+								id="flexibility-arrow"
+								viewBox="0 0 8 8"
+								refX="8"
+								refY="4"
+								markerWidth="8"
+								markerHeight="8"
+								markerUnits="userSpaceOnUse"
+								orient="auto"
+							>
+								<path d="M0 0L8 4 0 8Z" fill="#2267a7" />
+							</marker>
+							<g id="flexibility-blue">
+								<circle r="19" fill="#e3effd" />
+								<image href="assets/icons/agent-blue.svg" x="-14" y="-14" width="28" height="28" />
+							</g>
+							<g id="flexibility-green">
+								<circle r="19" fill="#e8f4df" />
+								<image href="assets/icons/agent-green.svg" x="-14" y="-14" width="28" height="28" />
+							</g>
+							<g id="flexibility-gold">
+								<circle r="19" fill="#fff2d6" />
+								<image href="assets/icons/agent-gold.svg" x="-14" y="-14" width="28" height="28" />
+							</g>
+						</defs>
+
+						<g class="fragment" data-fragment-index="0">
+							<rect class="flexibility-frame" x="43" y="113" width="590" height="236" rx="12" />
+							<text class="flexibility-label" x="56" y="137">websearch-researcher</text>
+							<circle cx="337" cy="158" r="18" fill="#eff5fa" />
+							<image href="assets/icons/agent.svg" x="324" y="145" width="26" height="26" />
+							<text x="361" y="163">Router</text>
+							<path class="flexibility-arrow" d="M337 177V190H179V210" />
+							<path class="flexibility-arrow" d="M337 190H495V210" />
+							<use href="#flexibility-blue" x="179" y="229" />
+							<use href="#flexibility-green" x="495" y="229" />
+							<text x="179" y="264" text-anchor="middle">Web search</text>
+							<text x="495" y="264" text-anchor="middle">Common knowledge</text>
+							<path class="flexibility-route" d="M179 273V288H495V273" />
+							<path class="flexibility-arrow" d="M337 288V301" />
+							<use href="#flexibility-gold" x="337" y="320" />
+							<text x="362" y="325">Summary agent</text>
+						</g>
+
+						<g class="fragment" data-fragment-index="1">
+							<rect class="flexibility-frame" x="649" y="113" width="588" height="236" rx="12" />
+							<text class="flexibility-label" x="662" y="137">arco-assistant</text>
+							<circle cx="813" cy="238" r="25" fill="#e3effd" />
+							<image href="assets/icons/agent-blue.svg" x="792" y="217" width="42" height="42" />
+							<circle cx="1074" cy="238" r="22" fill="#eff5fa" />
+							<image
+								href="assets/icons/configuration.svg"
+								x="1055"
+								y="219"
+								width="38"
+								height="38"
+							/>
+							<path class="flexibility-arrow flexibility-feedback" d="M841 231H1047" />
+							<path class="flexibility-arrow flexibility-feedback" d="M1047 245H841" />
+							<text x="813" y="279" text-anchor="middle">Assistant</text>
+							<text x="1074" y="279" text-anchor="middle">Project tools</text>
+						</g>
+
+						<g class="fragment" data-fragment-index="2">
+							<text class="flexibility-label" x="43" y="382">
+								SalesData Agent
+								<tspan dx="2" dy="-7" font-size="12">1</tspan>
+							</text>
+							<path class="flexibility-divider" d="M224 379H1198" />
+							<circle cx="1221" cy="379" r="17" fill="#eff5fa" />
+							<image href="assets/icons/database.svg" x="1209" y="367" width="24" height="24" />
+						</g>
+
+						<g class="fragment" data-fragment-index="3">
+							<g>
+								<rect class="flexibility-frame" x="43" y="400" width="388" height="222" rx="12" />
+								<text class="flexibility-label" x="56" y="421">strict-sales</text>
+								<path class="flexibility-arrow" d="M136 523H212" />
+								<path class="flexibility-arrow" d="M259 523H337" />
+								<use href="#flexibility-blue" x="113" y="523" />
+								<use href="#flexibility-green" x="235" y="523" />
+								<use href="#flexibility-gold" x="360" y="523" />
+								<g text-anchor="middle">
+									<text x="113" y="555">Retriever</text>
+									<text x="235" y="555">Analyzer</text>
+									<text x="360" y="555">Visualizer</text>
+								</g>
+							</g>
+
+							<g>
+								<rect class="flexibility-frame" x="446" y="400" width="388" height="222" rx="12" />
+								<text class="flexibility-label" x="459" y="421">planned-sales</text>
+								<circle cx="607" cy="455" r="19" fill="#f3e7ff" />
+								<image
+									href="assets/icons/agent-planner.svg"
+									x="592"
+									y="440"
+									width="30"
+									height="30"
+								/>
+								<text x="632" y="460">Planner</text>
+								<text class="flexibility-caption" x="640" y="493" text-anchor="middle">
+									Chooses the steps before execution
+								</text>
+								<text x="461" y="533">Run A</text>
+								<text x="461" y="576">Run B</text>
+								<path class="flexibility-arrow" d="M604 529H656" />
+								<path class="flexibility-arrow" d="M701 529H752" />
+								<path class="flexibility-arrow" d="M604 572H656" />
+								<use href="#flexibility-blue" transform="translate(582 529) scale(.8)" />
+								<use href="#flexibility-green" transform="translate(679 529) scale(.8)" />
+								<use href="#flexibility-gold" transform="translate(775 529) scale(.8)" />
+								<use href="#flexibility-blue" transform="translate(582 572) scale(.8)" />
+								<use href="#flexibility-green" transform="translate(679 572) scale(.8)" />
+								<g class="flexibility-caption" text-anchor="middle">
+									<text x="582" y="606">Retriever</text>
+									<text x="679" y="606">Analyzer</text>
+									<text x="775" y="606">Visualizer</text>
+								</g>
+							</g>
+
+							<g>
+								<rect class="flexibility-frame" x="850" y="400" width="387" height="222" rx="12" />
+								<text class="flexibility-label" x="863" y="421">orchestrated-sales</text>
+								<circle cx="997" cy="457" r="19" fill="#fff0f0" />
+								<image
+									href="assets/icons/agent-orchestrator.svg"
+									x="982"
+									y="442"
+									width="30"
+									height="30"
+								/>
+								<text x="1021" y="462">Orchestrator</text>
+								<path class="flexibility-route" d="M997 477V491H1044" />
+								<path class="flexibility-arrow" d="M1044 491H924V558" />
+								<path class="flexibility-arrow" d="M1044 491V558" />
+								<path class="flexibility-arrow" d="M1044 491H1165V558" />
+								<rect class="flexibility-frame" x="889" y="560" width="314" height="55" rx="7" />
+								<path class="flexibility-arrow flexibility-feedback" d="M1203 588H1230V457H1133" />
+								<use href="#flexibility-blue" x="924" y="579" />
+								<use href="#flexibility-green" x="1044" y="579" />
+								<use href="#flexibility-gold" x="1165" y="579" />
+								<g text-anchor="middle">
+									<text x="924" y="612">Retriever</text>
+									<text x="1044" y="612">Analyzer</text>
+									<text x="1165" y="612">Visualizer</text>
+								</g>
+							</g>
+						</g>
+					</svg>
+					<p class="flexibility-source fragment" data-fragment-index="2">
+						<sup>1</sup> Valenzisi and El Oukili,
+						<cite
+							>Profiling Framework for LLM-Based Data Agents: Quality, Latency, and Energy under
+							Parameter Sensitivity</cite
+						>.
+					</p>
 					<span class="footer" data-id="footer-arco">ARCO</span>
 					<img
 						class="logo"
@@ -981,14 +1119,14 @@
 						<p>
 							We then reimplemented the SalesData Agent application from the previous thesis by
 							Valenzisi and El Oukili, using the same sales database and retaining its
-							three-specialist structure. The Retriever queries the database, the Analyzer
+							three-agent structure. The Retriever queries the database, the Analyzer
 							interprets the results, and the Visualizer generates charts.
 						</p>
 						<p>
 							Starting from this application, we implemented three variants that differ in their
 							orchestration. Strict-sales follows a fixed sequence. Planned-sales generates an
 							initial plan and follows it without further planning. Orchestrated-sales instead makes
-							a new model-based routing decision after each specialist operation.
+							a new model-based routing decision after each agent operation.
 						</p>
 						<p>
 							Together, these five applications demonstrate the overall flexibility and some of the
@@ -997,106 +1135,29 @@
 					</aside>
 				</section>
 
-				<!-- Experimental setup: two separate datasets; Chapter 3, Dataset and Benchmark Protocol. -->
-				<section
-					data-auto-animate
-					data-slide-number="9"
-					data-contribution="3"
-					aria-labelledby="study-setup-title"
-				>
-					<h2 class="slide-title" id="study-setup-title">RL service evaluation</h2>
-					<div class="content">
-						<div class="diagram-layout">
-							<div class="diagram-caption fragment">
-								Evaluating the RL policies with real ARCO executions.
-							</div>
-							<div class="study-panel fragment">
-								<div class="study-grid">
-									<div class="study-card">
-										<h3>Profiling &amp; training prompts</h3>
-										<strong class="study-number">20</strong>
-									</div>
-									<div class="study-card study-card--accent">
-										<h3>Live evaluation prompts</h3>
-										<strong class="study-number">12</strong>
-									</div>
-								</div>
-								<p class="study-note">
-									<strong>4 shared difficulty levels</strong> across both datasets
-								</p>
-								<p class="study-note">
-									Local inference · Ollama / NVIDIA GB10<br />Energy estimates · CodeCarbon
-								</p>
-							</div>
-						</div>
-					</div>
-					<span class="footer" data-id="footer-arco">ARCO</span>
-					<img
-						class="logo"
-						src="assets/polimi/polimi-horizontal-blue.svg#footer"
-						alt="Politecnico di Milano"
-					/>
-					<aside class="notes">
-						<p>
-							Then, we moved on to the evaluation of the RL service using the planned-sales workflow
-							. The final objective was to characterize its quality, reliability and budget
-							compliance with real ARCO executions.
-						</p>
-						<p>
-							In order to do so we started by defining two separate datasets: twenty prompts for
-							exploration, profiling and offline RL training, and twelve prompts for live policy
-							evaluation. Categorizing all of them into the four difficulty levels for further
-							difficulty-based analyses.
-						</p>
-					</aside>
-				</section>
+				<!-- Experimental evidence and evaluation protocol. -->
 
-				<!-- Experiment demo 2: stages 1–4, Chapter 4. No synthetic frontier points. -->
-				<section
-					data-auto-animate
-					data-slide-number="10"
-					data-contribution="3"
-					aria-labelledby="study-search-title"
-				>
-					<h2 class="slide-title" id="study-search-title">Narrowing the candidates</h2>
+				<section data-slide-number="9" data-contribution="3" aria-labelledby="study-search-title">
+					<h2 class="slide-title" id="study-search-title">Narrowing the candidates: Models</h2>
 					<div class="content">
-						<div class="study-stages">
-							<div class="study-stage fragment" data-fragment-index="0">
-								<span class="study-kicker">01</span>
-								<h3>Historical study</h3>
-								<p>
-									Reassess the inherited SalesData Agent configurations.<br /><strong
-										>Historical frontier changed → collect new profiles.</strong
-									>
-								</p>
-							</div>
-							<div class="study-stage fragment" data-fragment-index="1">
-								<span class="study-kicker">02</span>
-								<h3>Model comparison</h3>
-								<p>
-									8 candidates → 3 retained.<br /><strong
-										>Nemotron Bolt E4B · Gemma 26B A4B · Qwen 27B</strong
-									>
-								</p>
-							</div>
-							<div class="study-stage fragment" data-fragment-index="2">
-								<span class="study-kicker">03</span>
-								<h3>Reasoning</h3>
-								<p>
-									Higher energy, no consistent overall quality gain.<br /><strong
-										>Disabled for subsequent profiling.</strong
-									>
-								</p>
-							</div>
-							<div class="study-stage fragment" data-fragment-index="3">
-								<span class="study-kicker">04</span>
-								<h3>Planner sensitivity</h3>
-								<p>
-									All tested models matched initial reference plans.<br /><strong
-										>Gemma retained as an experimental control.</strong
-									>
-								</p>
-							</div>
+						<div class="study-evidence study-evidence--paired">
+							<figure class="study-evidence-plot fragment" data-fragment-index="0">
+								<figcaption>Re-evaluating the historical frontier</figcaption>
+								<img
+									src="assets/experiments/historical-frontier.svg"
+									alt="Current quality–energy frontier compared with the four historical frontier configurations"
+								/>
+							</figure>
+							<figure class="study-evidence-plot fragment" data-fragment-index="1">
+								<figcaption>Comparing eight candidate models</figcaption>
+								<img
+									src="assets/experiments/model-frontier.svg"
+									alt="Failure-aware workflow quality versus energy for eight candidate models on a logarithmic energy axis"
+								/>
+							</figure>
+							<p class="study-evidence-takeaway fragment" data-fragment-index="2">
+								<strong>Retained:</strong> Nemotron Bolt E4B · Gemma 26B A4B · Qwen 27B
+							</p>
 						</div>
 					</div>
 					<span class="footer" data-id="footer-arco">ARCO</span>
@@ -1107,8 +1168,8 @@
 					/>
 					<aside class="notes">
 						<p>
-							The first stage focused on narrowing the available configuration that we wanted to
-							profile and use for RL training
+							To evaluate the RL service on planned-sales, we first narrowed the configurations
+							we would profile for training.
 						</p>
 						<p>
 							Since our sales application reimplements the work of Valenzisi and El Oukili, we began
@@ -1126,6 +1187,48 @@
 							choice, and Qwen 27B as a higher-quality but more expensive option. This selection
 							also allows all three models to remain resident in memory in our deployment.
 						</p>
+					</aside>
+				</section>
+
+				<section
+					data-slide-number="9"
+					data-contribution="3"
+					aria-labelledby="study-reasoning-title"
+				>
+					<h2 class="slide-title" id="study-reasoning-title">
+						Narrowing the candidates: Reasoning
+					</h2>
+					<div class="content">
+						<div class="study-evidence study-evidence--split">
+							<figure class="study-evidence-plot fragment" data-fragment-index="0">
+								<img
+									src="assets/experiments/reasoning-comparison.svg"
+									alt="Workflow quality versus energy for the three retained models with reasoning off and at available reasoning levels"
+								/>
+							</figure>
+							<dl class="study-evidence-notes">
+								<div class="fragment" data-fragment-index="0">
+									<dt>Energy</dt>
+									<dd>Higher with reasoning</dd>
+								</div>
+								<div class="fragment" data-fragment-index="0">
+									<dt>Quality</dt>
+									<dd>No consistent overall gain</dd>
+								</div>
+								<div class="fragment" data-fragment-index="1">
+									<dt>Profiling decision</dt>
+									<dd>Reasoning off</dd>
+								</div>
+							</dl>
+						</div>
+					</div>
+					<span class="footer" data-id="footer-arco">ARCO</span>
+					<img
+						class="logo"
+						src="assets/polimi/polimi-horizontal-blue.svg#footer"
+						alt="Politecnico di Milano"
+					/>
+					<aside class="notes">
 						<p>
 							Third, we tested model-native reasoning. It substantially increased energy consumption
 							without a consistent overall quality advantage possibly explained by the phenomenon of
@@ -1135,36 +1238,100 @@
 						<p>
 							Fourth, we varied the Planner configuration. All tested models matched the reference
 							plans. We retained Gemma to preserve an all-Gemma experimental baseline and isolate
-							specialist effects.
+							agent effects.
 						</p>
 					</aside>
 				</section>
 
-				<!-- Chapter 4: Five native Auto-Animate states connect profiling, its finding, and training. -->
 				<section
-					data-auto-animate
-					data-slide-number="11"
+					data-slide-number="10"
 					data-contribution="3"
 					aria-labelledby="study-profiles-title"
 				>
-					<h2 class="slide-title" id="study-profiles-title" data-id="catalogue-title">
+					<h2 class="slide-title" id="study-profiles-title">
 						Building the configuration catalogue
 					</h2>
 					<div class="content">
-						<div class="boxes boxes--connected study-training-catalogue">
-							<div class="box box--independent study-catalogue-result">
-								<div class="box-surface" data-id="catalogue-result-box" aria-hidden="true"></div>
-								<h3 data-id="catalogue-profile-header">Benchmark profiles</h3>
-								<h3 class="study-catalogue-count" data-id="catalogue-config-count">
-									18 configs per specialist
-								</h3>
-								<p class="study-catalogue-formula" data-id="catalogue-formula">
-									3 models × 3 temperatures<br />× 2 refinement settings
-								</p>
-								<p class="study-note" data-id="catalogue-profiling-method">
-									One specialist varied;<br />others kept fixed.
-								</p>
-							</div>
+						<div class="study-evidence study-evidence--split study-evidence--catalogue">
+							<dl class="study-evidence-notes">
+								<div>
+									<dt>18 configurations per agent</dt>
+									<dd>3 models × 3 temperatures × 2 refinement settings</dd>
+								</div>
+								<div>
+									<dt>Profiling method</dt>
+									<dd>Vary one agent, keep the others fixed</dd>
+								</div>
+								<div class="fragment" data-fragment-index="1">
+									<dt>Quality effects vary</dt>
+									<dd>By agent and task difficulty</dd>
+								</div>
+							</dl>
+							<figure class="study-evidence-plot fragment" data-fragment-index="0">
+								<svg
+									class="study-effects-overlay"
+									viewBox="0 0 780 460"
+									role="img"
+									aria-labelledby="study-effects-label"
+								>
+									<title id="study-effects-label">
+										Changes in agent-level quality by agent, model, and difficulty
+									</title>
+									<image
+										href="assets/experiments/configuration-effects.svg"
+										width="780"
+										height="460"
+									/>
+									<g class="fragment current-visible" data-fragment-index="1">
+										<rect
+											x="553"
+											y="179"
+											width="69"
+											height="30"
+											rx="3"
+											fill="none"
+											stroke="#102c53"
+											stroke-width="2.5"
+										/>
+										<text x="587.5" y="200" fill="#102c53">−10.4</text>
+										<rect
+											x="699"
+											y="179"
+											width="69"
+											height="30"
+											rx="3"
+											fill="none"
+											stroke="#102c53"
+											stroke-width="2.5"
+										/>
+										<text x="733.5" y="200" fill="#102c53">+7.3</text>
+									</g>
+									<g class="fragment current-visible" data-fragment-index="2">
+										<rect
+											x="386"
+											y="68"
+											width="69"
+											height="30"
+											rx="3"
+											fill="none"
+											stroke="#102c53"
+											stroke-width="2.5"
+										/>
+										<text x="420.5" y="89" fill="#102c53">+9.8</text>
+										<rect
+											x="386"
+											y="136"
+											width="69"
+											height="30"
+											rx="3"
+											fill="none"
+											stroke="#102c53"
+											stroke-width="2.5"
+										/>
+										<text x="420.5" y="157" fill="#102c53">−2.8</text>
+									</g>
+								</svg>
+							</figure>
 						</div>
 					</div>
 					<span class="footer" data-id="footer-arco">ARCO</span>
@@ -1176,349 +1343,65 @@
 					<aside class="notes">
 						<p>
 							After this initial phase, we focused on building the configuration catalog for RL
-							training. By varying one specialist at a time and keeping the other agents fixed to
+							training. By varying one agent at a time and keeping the other agents fixed to
 							the baseline. We tested 18 distinct configurations varying model, temperatures and
 							refinement maximum iterations.
 						</p>
-					</aside>
-				</section>
-
-				<section
-					data-auto-animate
-					data-slide-number="11"
-					data-contribution="3"
-					aria-labelledby="study-profiles-insight-title"
-				>
-					<h2 class="slide-title" id="study-profiles-insight-title" data-id="catalogue-title">
-						Building the configuration catalogue
-					</h2>
-					<div class="content">
-						<div class="study-catalogue-stack">
-							<div class="boxes boxes--connected study-training-catalogue">
-								<div class="box box--independent study-catalogue-result">
-									<div class="box-surface" data-id="catalogue-result-box" aria-hidden="true"></div>
-									<h3 data-id="catalogue-profile-header">Benchmark profiles</h3>
-									<h3 class="study-catalogue-count" data-id="catalogue-config-count">
-										18 configs per specialist
-									</h3>
-									<p class="study-catalogue-formula" data-id="catalogue-formula">
-										3 models × 3 temperatures<br />× 2 refinement settings
-									</p>
-									<p class="study-note" data-id="catalogue-profiling-method">
-										One specialist varied;<br />others kept fixed.
-									</p>
-								</div>
-							</div>
-							<span class="study-annotation-line" aria-hidden="true"></span>
-							<div class="box study-catalogue-insight" data-id="catalogue-insight-box">
-								<h3 data-id="catalogue-insight-header">Showed high potential for RL</h3>
-								<p>Effects depend on <strong>specialist agent and difficulty</strong>.</p>
-							</div>
-						</div>
-					</div>
-					<span class="footer" data-id="footer-arco">ARCO</span>
-					<img
-						class="logo"
-						src="assets/polimi/polimi-horizontal-blue.svg#footer"
-						alt="Politecnico di Milano"
-					/>
-					<aside class="notes">
 						<p>
-							Since the effects depended on the specialist and task difficulty, and were extremely
+							For the Retriever on D4 prompts, raising the refinement cap from one to two improved
+							Bolt's quality by 9.8 percentage points and reduced Qwen's quality by 2.8 points. The
+							same refinement setting can help one model and hurt another, even for the same
+							agent and difficulty.
+						</p>
+						<p>
+							Since the effects depended on the agent and task difficulty, and were extremely
 							non-homogeneous, it revealed to be a high potential environment for difficulty-based
 							dynamic configuration selection.
 						</p>
 					</aside>
 				</section>
 
-				<!-- Chapter 4: First carry the catalogue into a centered benchmark-profiles card. -->
-				<section
-					data-auto-animate
-					data-slide-number="12"
-					data-contribution="3"
-					aria-labelledby="study-training-profiles-title"
-				>
-					<h2 class="slide-title" id="study-training-profiles-title" data-id="training-title">
-						Policy training
-					</h2>
+				<section data-slide-number="11" data-contribution="3" aria-labelledby="study-training-output-title">
+					<h2 class="slide-title" id="study-training-output-title">Policy training and live evaluation</h2>
 					<div class="content">
-						<div class="boxes boxes--connected study-training-pipeline" style="--columns: 3">
-							<div class="box box--independent study-training-card">
-								<div class="box-surface" data-id="catalogue-result-box" aria-hidden="true"></div>
-								<h3 data-id="catalogue-profile-header">Benchmark profiles</h3>
-								<h3 class="study-catalogue-count" data-id="catalogue-config-count">
-									18 configs per specialist
-								</h3>
-								<p
-									class="study-catalogue-formula study-catalogue-detail--retired"
-									data-id="catalogue-formula"
-									aria-hidden="true"
-								>
-									3 models × 3 temperatures<br />× 2 refinement settings
-								</p>
-								<p
-									class="study-note study-catalogue-detail--retired"
-									data-id="catalogue-profiling-method"
-									aria-hidden="true"
-								>
-									One specialist varied;<br />others kept fixed.
-								</p>
+						<div class="study-policy-flow">
+							<div class="study-policy-phase">
+								<h3>Train offline</h3>
+								<div class="study-policy-stack">
+									<div class="study-card">
+										<h4>Benchmark profiles</h4>
+										<p>20 training prompts<br />18 configurations per agent</p>
+									</div>
+									<div class="study-card">
+										<h4>Offline simulator</h4>
+										<p>Training budget scales 0.3–1.0</p>
+									</div>
+								</div>
 							</div>
-						</div>
-					</div>
-					<span class="footer" data-id="footer-arco">ARCO</span>
-					<img
-						class="logo"
-						src="assets/polimi/polimi-horizontal-blue.svg#footer"
-						alt="Politecnico di Milano"
-					/>
-					<aside class="notes">
-						<p>These profiles were used for policy training</p>
-					</aside>
-				</section>
-
-				<!-- Reveal the offline simulator and its training budget scales on the next click. -->
-				<section
-					data-auto-animate
-					data-slide-number="12"
-					data-contribution="3"
-					aria-labelledby="study-training-title"
-				>
-					<h2 class="slide-title" id="study-training-title" data-id="training-title">
-						Policy training
-					</h2>
-					<div class="content">
-						<div class="boxes boxes--connected study-training-pipeline" style="--columns: 3">
-							<div class="box box--independent study-training-card">
-								<div class="box-surface" data-id="catalogue-result-box" aria-hidden="true"></div>
-								<h3 data-id="catalogue-profile-header">Benchmark profiles</h3>
-								<h3 class="study-catalogue-count" data-id="catalogue-config-count">
-									18 configs per specialist
-								</h3>
-								<p
-									class="study-catalogue-formula study-catalogue-detail--retired"
-									data-id="catalogue-formula"
-									aria-hidden="true"
-								>
-									3 models × 3 temperatures<br />× 2 refinement settings
-								</p>
-								<p
-									class="study-note study-catalogue-detail--retired"
-									data-id="catalogue-profiling-method"
-									aria-hidden="true"
-								>
-									One specialist varied;<br />others kept fixed.
-								</p>
+							<span class="study-policy-arrow fragment" data-fragment-index="0" aria-hidden="true"></span>
+							<div class="study-policy-phase fragment" data-fragment-index="0">
+								<h3>Freeze</h3>
+								<div class="study-policy-count">
+									<strong>9</strong>
+									<span>frozen policies</span>
+								</div>
 							</div>
-							<span class="box-connector" data-id="profiles-to-simulator" aria-hidden="true"
-								>→</span
-							>
-							<div class="box study-training-card" data-id="catalogue-simulator-box">
-								<h3 data-id="catalogue-simulator-header">Offline simulator</h3>
-								<p data-id="catalogue-training-scales">
-									Training budget scales<br /><strong>0.3–1.0</strong>
-								</p>
+							<span class="study-policy-arrow fragment" data-fragment-index="1" aria-hidden="true"></span>
+							<div class="study-policy-phase fragment" data-fragment-index="1">
+								<h3>Evaluate live</h3>
+								<div class="study-policy-stack">
+									<div class="study-card">
+										<h4>Compare to static Gemma</h4>
+										<p>12 held-out prompts</p>
+									</div>
+									<div class="study-budget" aria-label="Deployment budget scales: 1.0, 0.7, 0.5, 0.3">
+										<strong>Deployment budget scales</strong>
+										<span>1.0</span><span>0.7</span><span>0.5</span><span>0.3</span>
+									</div>
+								</div>
 							</div>
-						</div>
-					</div>
-					<span class="footer" data-id="footer-arco">ARCO</span>
-					<img
-						class="logo"
-						src="assets/polimi/polimi-horizontal-blue.svg#footer"
-						alt="Politecnico di Milano"
-					/>
-					<aside class="notes">
-						<p>
-							By using them with the Offline profile-based simulator, we replayed the previously
-							sampled trajectories during a 1000-iteration training process. We repeated the process
-							on with multiple training budget scales.
-						</p>
-					</aside>
-				</section>
-
-				<section
-					data-auto-animate
-					data-slide-number="12"
-					data-contribution="3"
-					aria-labelledby="study-training-output-title"
-				>
-					<h2 class="slide-title" id="study-training-output-title" data-id="training-title">
-						Policy training
-					</h2>
-					<div class="content">
-						<div class="boxes boxes--connected study-training-pipeline" style="--columns: 3">
-							<div class="box box--independent study-training-card">
-								<div class="box-surface" data-id="catalogue-result-box" aria-hidden="true"></div>
-								<h3 data-id="catalogue-profile-header">Benchmark profiles</h3>
-								<h3 class="study-catalogue-count" data-id="catalogue-config-count">
-									18 configs per specialist
-								</h3>
-								<p
-									class="study-catalogue-formula study-catalogue-detail--retired"
-									data-id="catalogue-formula"
-									aria-hidden="true"
-								>
-									3 models × 3 temperatures<br />× 2 refinement settings
-								</p>
-								<p
-									class="study-note study-catalogue-detail--retired"
-									data-id="catalogue-profiling-method"
-									aria-hidden="true"
-								>
-									One specialist varied;<br />others kept fixed.
-								</p>
-							</div>
-							<span class="box-connector" data-id="profiles-to-simulator" aria-hidden="true"
-								>→</span
-							>
-							<div class="box study-training-card" data-id="catalogue-simulator-box">
-								<h3 data-id="catalogue-simulator-header">Offline simulator</h3>
-								<p data-id="catalogue-training-scales">
-									Training budget scales<br /><strong>0.3–1.0</strong>
-								</p>
-							</div>
-							<span class="box-connector" aria-hidden="true">→</span>
-							<div class="box box--independent study-training-card" style="--box-bg: #e6f6ff">
-								<div class="box-surface" data-id="catalogue-policies-box" aria-hidden="true"></div>
-								<h3 class="study-policies-label" data-id="catalogue-policies-label">
-									9 Trained policies
-								</h3>
-							</div>
-						</div>
-					</div>
-					<span class="footer" data-id="footer-arco">ARCO</span>
-					<img
-						class="logo"
-						src="assets/polimi/polimi-horizontal-blue.svg#footer"
-						alt="Politecnico di Milano"
-					/>
-					<aside class="notes">
-						<p>
-							The training campaign produced nine policies. Eight were trained at budget scales from
-							1.0 down to 0.3, in steps of 0.1. An additional policy was trained at scale 1.0 with a
-							different entropy setting, controlling exploration during training.
-						</p>
-						<p>The resulting policies were then frozen for deployment.</p>
-					</aside>
-				</section>
-
-				<!-- Experiment demo 4: Chapter 4, Evaluation Through the ARCO Framework. -->
-				<section
-					data-auto-animate
-					data-slide-number="13"
-					data-contribution="3"
-					aria-labelledby="study-live-title"
-				>
-					<h2 class="slide-title" id="study-live-title">Live evaluation</h2>
-					<div class="content">
-						<div class="study-matchup">
-							<div
-								class="box box--independent study-card study-card--accent"
-								style="--box-bg: #e6f6ff"
-							>
-								<div class="box-surface" data-id="catalogue-policies-box" aria-hidden="true"></div>
-								<h3 class="study-policies-label" data-id="catalogue-policies-label">
-									9 Trained policies
-								</h3>
-							</div>
-							<span class="study-versus">vs</span>
-							<div class="study-card"><h3>Static Gemma baseline</h3></div>
-						</div>
-						<div class="study-budget" aria-label="Deployment budget scales: 1.0, 0.7, 0.5, 0.3">
-							<strong>Deployment budget scales</strong>
-							<span>1.0</span><span>0.7</span><span>0.5</span><span>0.3</span>
-						</div>
-					</div>
-					<span class="footer" data-id="footer-arco">ARCO</span>
-					<img
-						class="logo"
-						src="assets/polimi/polimi-horizontal-blue.svg#footer"
-						alt="Politecnico di Milano"
-					/>
-					<aside class="notes">
-						<p>
-							Finally, we deployed these policies through ARCO, without further learning, and
-							compared them against a static baseline using Gemma for all three specialists.
-						</p>
-						<p>
-							We tested four deployment budget scales. We tested policies both at their nominal
-							training scale and at different deployment scales.
-						</p>
-					</aside>
-				</section>
-
-				<!-- Restyled policy heatmaps: assets/experiments/arco-policy-heatmaps.svg. -->
-				<section
-					data-auto-animate
-					data-slide-number="14"
-					data-contribution="3"
-					aria-labelledby="study-policy-grid-title"
-				>
-					<h2 class="slide-title" id="study-policy-grid-title">
-						Policies across deployment budgets
-					</h2>
-					<div class="content">
-						<figure class="study-figure study-figure--full">
-							<img
-								src="assets/experiments/arco-policy-heatmaps.svg"
-								alt="Nine trained policies and a static Gemma baseline at deployment budget scales 1.0, 0.7, 0.5 and 0.3. Left: either-budget violation rates. Right: mean specialist quality among nonfailed executions, with execution-failure rates in parentheses."
-							/>
-						</figure>
-					</div>
-					<span class="footer" data-id="footer-arco">ARCO</span>
-					<img
-						class="logo"
-						src="assets/polimi/polimi-horizontal-blue.svg#footer"
-						alt="Politecnico di Milano"
-					/>
-					<aside class="notes">
-						<p>
-							This figure brings together budget compliance, quality and execution failures. Each
-							row represents a trained policy, and each column a deployment budget scale. The static
-							Gemma baseline is shown at the bottom.
-						</p>
-						<p>
-							On the left, lower values mean fewer budget violations. On the right, higher values
-							mean better quality among nonfailed executions, while the percentages in parentheses
-							report failure rates.
-						</p>
-						<p>
-							Let us focus on deployment scale 0.5. The policy trained at that same scale reduces
-							violations from 66.7 percent to 2.8 percent. However, 16.7 percent of its executions
-							fail, compared with none for the static baseline, and mean quality among nonfailed
-							executions falls from 0.853 to 0.636.
-						</p>
-						<p>
-							Some policies also improve compliance outside their training scale. For example, the
-							policy trained at 0.4 has no budget violations at deployment scale 0.5, but 22.2
-							percent of its executions fail. Its nonfailed mean quality is 0.680.
-						</p>
-						<p>
-							The result is promising cross-budget behaviour, but not consistently preserved quality
-							and reliability. At the tightest deployment scale, 0.3, every tested policy still has
-							substantial violations. No policy is best across all operating conditions.
-						</p>
-						<p>
-							These trade-offs also motivated inspecting the execution traces and the evaluation
-							scores assigned to failed invocations.
-						</p>
-					</aside>
-				</section>
-
-				<!-- Experiment demo 6: Chapter 4, Execution Failures and Evaluator Scores. -->
-				<section
-					data-auto-animate
-					data-slide-number="15"
-					data-contribution="3"
-					aria-labelledby="study-evaluator-title"
-				>
-					<h2 class="slide-title" id="study-evaluator-title">An evaluator blind spot</h2>
-					<div class="content">
-						<div class="study-evaluator-finding">
-							<p class="study-evaluator-count"><strong>189 / 191</strong></p>
-							<p>Error-reporting Visualizer calls<br />received positive reference scores.</p>
-							<p class="study-evaluator-takeaway fragment" data-fragment-index="0">
-								Misleading scores can enter <strong>training profiles</strong>.
+							<p class="study-policy-outcomes fragment" data-fragment-index="1">
+								<strong>Outcomes</strong> · Budget violations · Quality · Execution failures
 							</p>
 						</div>
 					</div>
@@ -1529,20 +1412,118 @@
 						alt="Politecnico di Milano"
 					/>
 					<aside class="notes">
+						<p>We used the benchmark profiles from 20 prompts to train the policies offline.</p>
 						<p>
-							Trace inspection exposed an evaluation issue: 189 of 191 Visualizer invocations
-							reporting runtime errors received positive reference scores.
+							The offline simulator replayed sampled trajectories over 1,000 training iterations.
+							We repeated training across several budget scales.
 						</p>
 						<p>
-							Such scores can distort training profiles. Expecially since the simulator also did not
-							explicitly model execution failures. Therefore generating policies which were not
-							aware of these execution fails.
+							The training campaign produced nine policies. Eight were trained at budget scales from
+							1.0 down to 0.3, in steps of 0.1. An additional policy was trained at scale 1.0 with a
+							different entropy setting, controlling exploration during training.
+						</p>
+						<p>The resulting policies were then frozen for deployment.</p>
+						<p>
+							Finally, we tested the frozen policies on 12 held-out planned-sales prompts in ARCO
+							and compared them with a static baseline using Gemma for all three agents.
+						</p>
+						<p>
+							We tested four deployment budget scales. We tested policies both at their nominal
+							training scale and at different deployment scales.
 						</p>
 					</aside>
 				</section>
 
+				<!-- Live policy results. -->
+
+				<section data-slide-number="12" data-contribution="3" aria-labelledby="study-policy-grid-title">
+					<h2 class="slide-title" id="study-policy-grid-title">Budget violations across deployment budgets</h2>
+					<div class="content">
+						<figure class="study-figure study-figure--full">
+							<img src="assets/experiments/policy-budget-lines.svg" alt="At deployment scale 0.5, budget violations were 66.7% for Static Gemma and 5.6% for the RL policy trained at 0.6. Muted lines show the other eight RL policies." />
+						</figure>
+					</div>
+					<span class="footer" data-id="footer-arco">ARCO</span>
+					<img class="logo" src="assets/polimi/polimi-horizontal-blue.svg#footer" alt="Politecnico di Milano" />
+					<aside class="notes">
+						<p>Each line shows the share of live runs that exceeded either the time or the energy budget. The thin lines are the other RL policies. I’ll focus on the policy trained at 0.6 and compare it with Static Gemma.</p>
+						<p>At deployment scale 0.5, violations fell from 66.7 percent with Static Gemma to 5.6 percent with this policy. The policy improved budget compliance even though the deployment budget was tighter than its training budget.</p>
+					</aside>
+				</section>
+
+				<section data-slide-number="13" data-contribution="3" aria-labelledby="study-policy-tradeoff-title">
+					<h2 class="slide-title" id="study-policy-tradeoff-title">Fewer violations, more execution failures</h2>
+					<div class="content">
+						<div class="study-policy-comparison">
+							<p class="study-policy-compare-subtitle">Deployment scale <strong>0.5</strong> · Static Gemma vs RL trained at <strong>0.6</strong></p>
+							<div class="study-result-grid">
+							<div class="study-result-metric">
+								<h3>Budget violations</h3>
+								<p>Share of all runs</p>
+								<div class="study-result-row">
+									<span>Static</span>
+									<span class="study-result-track" aria-hidden="true">
+										<span class="study-result-bar study-result-bar--baseline" style="--value: 66.700%"></span>
+									</span>
+									<strong>66.7%</strong>
+								</div>
+								<div class="study-result-row">
+									<span>RL</span>
+									<span class="study-result-track" aria-hidden="true">
+										<span class="study-result-bar study-result-bar--rl" style="--value: 5.600%"></span>
+									</span>
+									<strong>5.6%</strong>
+								</div>
+							</div>
+							<div class="study-result-metric">
+								<h3>Workflow quality</h3>
+								<p>Mean among nonfailed runs</p>
+								<div class="study-result-row">
+									<span>Static</span>
+									<span class="study-result-track" aria-hidden="true">
+										<span class="study-result-bar study-result-bar--baseline" style="--value: 85.300%"></span>
+									</span>
+									<strong>0.853</strong>
+								</div>
+								<div class="study-result-row">
+									<span>RL</span>
+									<span class="study-result-track" aria-hidden="true">
+										<span class="study-result-bar study-result-bar--rl" style="--value: 74.400%"></span>
+									</span>
+									<strong>0.744</strong>
+								</div>
+							</div>
+							<div class="study-result-metric">
+								<h3>Execution failures</h3>
+								<p>Share of all runs</p>
+								<div class="study-result-row">
+									<span>Static</span>
+									<span class="study-result-track" aria-hidden="true">
+										<span class="study-result-bar study-result-bar--baseline" style="--value: 0.000%"></span>
+									</span>
+									<strong>0.0%</strong>
+								</div>
+								<div class="study-result-row">
+									<span>RL</span>
+									<span class="study-result-track" aria-hidden="true">
+										<span class="study-result-bar study-result-bar--rl" style="--value: 19.400%"></span>
+									</span>
+									<strong>19.4%</strong>
+								</div>
+							</div>
+							</div>
+						</div>
+					</div>
+					<span class="footer" data-id="footer-arco">ARCO</span>
+					<img class="logo" src="assets/polimi/polimi-horizontal-blue.svg#footer" alt="Politecnico di Milano" />
+					<aside class="notes">
+						<p>At that same deployment scale, the mean quality among nonfailed runs fell from 0.853 to 0.744, and execution failures rose from zero to 19.4 percent.</p>
+						<p>We observed more live failures than the profiles led us to expect. This comparison does not establish why. The held-out prompts are a small sample and may not represent the deployment workload, and the simulator did not explicitly model execution failures.</p>
+					</aside>
+				</section>
+
 				<!-- Experiment demo 7: conclusion, not an additional experiment. -->
-				<section data-auto-animate data-slide-number="16" aria-labelledby="study-conclusions-title">
+				<section data-auto-animate data-slide-number="14" aria-labelledby="study-conclusions-title">
 					<h2 class="slide-title" id="study-conclusions-title">Conclusions</h2>
 					<div class="content">
 						<div class="columns">
@@ -1552,21 +1533,16 @@
 									<p>Custom workflows · Profiling · Experiments</p>
 								</div>
 								<div>
-									<h3><span class="box-index">02</span>Adaptive RL policies</h3>
-									<p>Budget-aware configuration selection</p>
-								</div>
-								<div>
-									<h3><span class="box-index">03</span>Quality and reliability limits</h3>
-									<p>Compliance alone is not enough</p>
+									<h3><span class="box-index">02</span>Budget-aware RL policies</h3>
+									<p>Fewer violations, with quality and reliability trade-offs</p>
 								</div>
 							</div>
 							<div class="study-future-work">
 								<h3>Future work</h3>
 								<ul>
 									<li>
-										<strong>Reliable evaluation &amp;<br />failure-aware training</strong>
+										<strong>Failure-aware training</strong>
 									</li>
-									<li>General-purpose agents</li>
 									<li>Difficulty estimation</li>
 									<li>Online RL</li>
 								</ul>
@@ -1580,7 +1556,7 @@
 						alt="Politecnico di Milano"
 					/>
 					<aside class="notes">
-						<p>To conclude, the experimental campaign showed three results</p>
+						<p>To conclude, the experimental campaign showed two results</p>
 						<p>
 							The ARCO framework shows a flexible structure capable of representing many custom
 							workflows, and allows researchers to profile and define experiments with ease
@@ -1591,19 +1567,17 @@
 							budget-compliance improvements.
 						</p>
 						<p>
-							At the same time, due to the current evaluation system and training process, their
-							promising behaviour as general optimizers remains accompanied by reliability and
+							At the same time, the improvement in budget compliance came with reliability and
 							quality trade-offs.
 						</p>
 						<p>
-							The first priority is to improve evaluator reliability, regenerate the training
-							profiles, and retrain policies with explicit awareness of execution failures. Live
+							The first priority is to model execution failures in the simulator and retrain the
+							policies. Live
 							evaluation can then test whether the budget-compliance gains hold without sacrificing
 							quality and reliability.
 						</p>
 						<p>
-							Future expansions to this work may include building additional general purpose agents
-							for the framework or introducing a difficulty estimator module which could be useful
+							Future expansions to this work may include introducing a difficulty estimator module which could be useful
 							for multiple runtime optimization techniques. Regarding the RL application, one could
 							also adapt ARCO as an online RL environment, and automating policy evaluation during
 							training using the ARCO framework to detect overfitting scenarios and generalization
