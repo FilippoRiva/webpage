@@ -28,6 +28,16 @@ needed to present. Use a local HTTP server rather than opening `index.html` as a
 The required JavaScript and CSS are bundled locally. The theme currently requests
 Manrope from Google Fonts; if unavailable, the browser falls back to Arial.
 
+## Export to PDF
+
+With the local server running, open <http://localhost:8000/?print-pdf> in
+Chromium or Chrome and choose **Print → Save as PDF**. Enable **Background
+graphics** and turn off browser headers and footers. The deck exports each
+slide in a single page with its reveals shown.
+
+For a file URL, put the query directly after `index.html` as
+`index.html?print-pdf`. A slash after the filename breaks relative asset paths.
+
 ## What is tracked
 
 - `index.html`: slide content, native animations and full speaker notes.

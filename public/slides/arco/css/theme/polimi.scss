@@ -77,6 +77,10 @@
 }
 
 // Section divider: one large heading centered on the full slide.
+.reveal .contribution-divider {
+	background-color: #edf5fb;
+}
+
 .reveal .section-cover .content {
 	inset: 0 var(--slide-gutter);
 	text-align: center;
@@ -174,7 +178,8 @@
 
 // Ordinary cards move as units. Opt in to independent frame/text motion only
 // when a card's internal layout changes between Auto-Animate states.
-.reveal .box:not(.box--independent) [data-auto-animate-target] { transform: none !important; }
+.reveal .box:not(.box--independent) [data-auto-animate-target],
+.reveal .process-stage [data-auto-animate-target] { transform: none !important; }
 
 .reveal .box.box--independent {
 	position: relative;
@@ -296,4 +301,32 @@
 	line-height: 1.4;
 
 	sup { font-size: 0.75em; }
+}
+
+html.reveal-print .reveal .slide-number-pdf {
+	display: none;
+}
+
+.reveal-print .reveal .slides section[data-slide-number]::after {
+	content: attr(data-slide-number);
+	position: absolute;
+	top: calc(var(--slide-gutter) + 18px);
+	right: var(--slide-gutter);
+	color: #102c53;
+	font-family: var(--r-main-font);
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.reveal [data-auto-animate='running'] .box-bracket path {
+		stroke-dasharray: 1;
+		animation: objective-bracket-draw 520ms ease-out both;
+	}
+
+	@keyframes objective-bracket-draw {
+		from { stroke-dashoffset: 1; }
+		to { stroke-dashoffset: 0; }
+	}
 }

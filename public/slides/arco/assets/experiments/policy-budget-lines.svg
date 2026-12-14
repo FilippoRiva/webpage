@@ -108,8 +108,4 @@
   <text x="691" y="373" text-anchor="middle" font-size="20" font-weight="750">0.5</text>
   <text x="961" y="373" text-anchor="middle" font-size="20" font-weight="750">0.3</text>
   <text x="556" y="412" text-anchor="middle" font-size="19" fill="#526a87">Deployment budget scale</text>
-  <rect x="599" y="124.91" width="78" height="27" rx="5" fill="white"/>
-  <text x="670" y="144.91" text-anchor="end" fill="#102c53" font-size="21" font-weight="800">66.7%</text>
-  <rect x="599" y="289.88" width="78" height="27" rx="5" fill="white"/>
-  <text x="670" y="309.88" text-anchor="end" fill="#2376a7" font-size="21" font-weight="800">5.6%</text>
 </svg>

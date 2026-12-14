@@ -2,7 +2,7 @@
      role="img" aria-labelledby="effects-title effects-desc" font-family="Manrope, Arial, sans-serif" fill="#102c53">
   <title id="effects-title">Changes in agent-level quality</title>
   <desc id="effects-desc">Two heatmaps compare raising the refinement cap and raising temperature across three agents, three models, and four task difficulties. Red indicates lower quality and blue indicates higher quality, in percentage points.</desc>
-  <text x="311" y="24" text-anchor="middle" font-size="21" font-weight="700">Refinement cap 1 → 2</text>
+  <text x="311" y="24" text-anchor="middle" font-size="21" font-weight="700">Iterative Refinement off  → on</text>
   <text x="624" y="24" text-anchor="middle" font-size="21" font-weight="700">Temperature 0.15 → 0.85</text>
   <text x="202" y="57" text-anchor="middle" font-size="17" font-weight="700">D1</text>
   <text x="275" y="57" text-anchor="middle" font-size="17" font-weight="700">D2</text>

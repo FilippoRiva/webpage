@@ -67,3 +67,29 @@
 		color: rgba(16, 44, 83, 0.75);
 	}
 }
+// The closing network stays behind the title and clear of the footer.
+.reveal .closing-network {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+
+	.closing-network-routes {
+		fill: none;
+		stroke: #c3d9ea;
+		stroke-width: 1.5;
+		stroke-linejoin: round;
+
+		circle { fill: #fff; }
+	}
+
+	.closing-network-messages { fill: #7aaacb; }
+	.closing-network-nodes { opacity: 0.32; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.reveal .closing-network-messages { display: none; }
+}
+
+.reveal-print .reveal .closing-network-messages { display: none; }
